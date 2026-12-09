@@ -19,7 +19,7 @@ Native SwiftUI. No account, no upload, no network access.
 
 [Website](https://pixtamer.pages.dev) · [Mac App Store](https://apps.apple.com/app/pixtamer/id6831520622) · [Report a bug](https://github.com/heysidhant/pixtamer/issues)
 
-![Pixtamer with a batch of images queued for WebP export](docs/screenshot.png)
+![Pixtamer turning 10 images (78.7 MB) into 30 responsive WebP files (927 KB)](docs/demo.gif)
 
 </div>
 
