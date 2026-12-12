@@ -200,7 +200,7 @@ For developers it includes a JSON formatter, regex tester, JWT decoder, hash gen
 | [App Vanish](https://github.com/heysidhant/appvanish) | Delete a Mac app and the files it left behind | Free, open source |
 | [QueryMoat](https://querymoat.com/?ref=pixtamer) | Safe database access for AI coding agents in VS Code, Cursor and Windsurf | Free, paid Pro upgrade |
 | [FindGlance](https://findglance.com/?ref=pixtamer) | Find files on your Mac by describing them in plain English | 7-day trial, one-time licence |
-| [AgentKnocks](https://agentknocks.com/?ref=pixtamer) | Menu bar alerts when a Claude Code or Codex session needs you | Launching soon |
+| [AgentKnocks](https://agentknocks.com/?ref=pixtamer) | Menu bar alerts when a Claude Code or Codex session needs you | Free for Claude Code, one-time Pro |
 | [NotchFirst](https://notchfirst.pages.dev/?ref=pixtamer) | A daily planner in your Mac's notch | Free |
 | [BoilerPrompt](https://boilerprompt.dev/?ref=pixtamer) | Copy-paste prompts for AI coding tools | Free |
 
