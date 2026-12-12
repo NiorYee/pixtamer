@@ -80,7 +80,7 @@ struct QueueTableView: View {
 
     private func typeLine(_ input: ImageInput) -> String {
         var parts = [input.typeDisplayName]
-        if input.hasAlpha { parts.append("Transparency") }
+        if input.hasAlpha { parts.append(String(localized: "Transparency")) }
         if let profile = input.colorProfileName { parts.append(profile) }
         return parts.joined(separator: " · ")
     }

@@ -36,7 +36,7 @@ struct RootView: View {
             Alert(title: Text(notice.title), message: Text(notice.message))
         }
         .confirmationDialog(
-            "Replace \(Formatting.count(model.pendingReplacement?.count ?? 0, "existing file"))?",
+            "Replace \(Formatting.existingFiles(model.pendingReplacement?.count ?? 0))?",
             isPresented: Binding(get: { model.pendingReplacement != nil }, set: { if !$0 { model.pendingReplacement = nil } }),
             presenting: model.pendingReplacement
         ) { pending in
@@ -44,7 +44,7 @@ struct RootView: View {
             Button("Keep Both") { model.confirmReplacement(pending, keepBoth: true) }
             Button("Cancel", role: .cancel) { model.pendingReplacement = nil }
         } message: { _ in
-            Text("Files in “\(model.destination.displayName ?? "the export folder")” have the same names as new outputs. Source images are never replaced.")
+            Text("Files in “\(model.destination.displayName ?? String(localized: "the export folder"))” have the same names as new outputs. Source images are never replaced.")
         }
     }
 }

@@ -65,34 +65,34 @@ public struct FormatCapabilities: Hashable, Sendable {
     }
 
     static func probe(_ format: OutputFormat, registry: EncoderRegistry, systemWritable: Set<String>, systemReadable: Set<String>) -> Probe {
-        let encoderName = format == .webp ? "libwebp \(WebPEncoder.libraryVersion) (bundled)" : "Apple Image I/O"
+        let encoderName = format == .webp ? String(localized: "libwebp \(WebPEncoder.libraryVersion) (bundled)", bundle: .module) : "Apple Image I/O"
         func result(_ ok: Bool, _ detail: String) -> Probe {
             Probe(format: format, available: ok, encoderName: encoderName, detail: detail)
         }
-        guard let encoder = registry.encoder(for: format) else { return result(false, "No encoder in this build.") }
+        guard let encoder = registry.encoder(for: format) else { return result(false, String(localized: "No encoder in this build.", bundle: .module)) }
         if encoder is ImageIOEncoder && !systemWritable.contains(format.typeIdentifier) {
-            return result(false, "This version of macOS can’t write \(format.displayName).")
+            return result(false, String(localized: "This version of macOS can’t write \(format.displayName).", bundle: .module))
         }
         guard systemReadable.contains(format.typeIdentifier) else {
-            return result(false, "This version of macOS can’t read \(format.displayName), so outputs can’t be verified.")
+            return result(false, String(localized: "This version of macOS can’t read \(format.displayName), so outputs can’t be verified.", bundle: .module))
         }
-        guard let image = probeImage() else { return result(false, "Probe image could not be created.") }
+        guard let image = probeImage() else { return result(false, String(localized: "Probe image could not be created.", bundle: .module)) }
         let data: Data
         do {
             data = try encoder.encode(image, options: EncodeOptions(quality: 80))
         } catch {
-            return result(false, "Probe encode failed: \(error.message)")
+            return result(false, String(localized: "Probe encode failed: \(error.message)", bundle: .module))
         }
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               CGImageSourceGetType(source) as String? == format.typeIdentifier,
               let decoded = CGImageSourceCreateImageAtIndex(source, 0, nil),
               decoded.width == image.width, decoded.height == image.height else {
-            return result(false, "Probe output did not decode correctly.")
+            return result(false, String(localized: "Probe output did not decode correctly.", bundle: .module))
         }
         if format.supportsTransparency && !decoded.hasAlphaChannel {
-            return result(false, "Probe output lost transparency.")
+            return result(false, String(localized: "Probe output lost transparency.", bundle: .module))
         }
-        return result(true, "Verified by encode/decode probe.")
+        return result(true, String(localized: "Verified by encode/decode probe.", bundle: .module))
     }
 
     /// 16×16 image, left half opaque colour, right half transparent.

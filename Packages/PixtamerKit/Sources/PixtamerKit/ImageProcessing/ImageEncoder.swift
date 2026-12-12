@@ -37,7 +37,7 @@ public struct ImageIOEncoder: ImageEncoder {
     public func encode(_ image: CGImage, options: EncodeOptions) throws(ExportFailure) -> Data {
         let data = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(data, format.typeIdentifier as CFString, 1, nil) else {
-            throw ExportFailure(.encoderUnavailable, "\(format.displayName) encoding isn’t available on this Mac.")
+            throw ExportFailure(.encoderUnavailable, String(localized: "\(format.displayName) encoding isn’t available on this Mac.", bundle: .module))
         }
         let properties = options.metadata.map { NSMutableDictionary(dictionary: $0.dictionary) } ?? NSMutableDictionary()
         if format.usesQuality(webpLossless: false) {
@@ -45,7 +45,7 @@ public struct ImageIOEncoder: ImageEncoder {
         }
         CGImageDestinationAddImage(destination, image, properties)
         guard CGImageDestinationFinalize(destination), data.length > 0 else {
-            throw ExportFailure(.encodeFailed, "\(format.displayName) encoder could not write this image.")
+            throw ExportFailure(.encodeFailed, String(localized: "\(format.displayName) encoder could not write this image.", bundle: .module))
         }
         return data as Data
     }

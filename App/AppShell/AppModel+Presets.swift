@@ -14,8 +14,8 @@ extension AppModel {
         guard let preset = presetLibrary.preset(id) else { return }
         if let capabilities, !capabilities.isAvailable(preset.settings.format) {
             notice = AppNotice(
-                title: "\(preset.settings.format.displayName) isn’t available",
-                message: "“\(preset.name)” exports \(preset.settings.format.displayName), which this Mac can’t write. Its other settings were applied; choose another format."
+                title: String(localized: "\(preset.settings.format.displayName) isn’t available"),
+                message: String(localized: "“\(preset.name)” exports \(preset.settings.format.displayName), which this Mac can’t write. Its other settings were applied; choose another format.")
             )
         }
         settings = preset.settings
@@ -59,7 +59,7 @@ extension AppModel {
         do {
             try presetStore.save(presetLibrary)
         } catch {
-            notice = AppNotice(title: "Presets couldn’t be saved", message: "Your changes are kept until you quit. (\(error.localizedDescription))")
+            notice = AppNotice(title: String(localized: "Presets couldn’t be saved"), message: String(localized: "Your changes are kept until you quit. (\(error.localizedDescription))"))
         }
     }
 }
@@ -69,7 +69,7 @@ extension AppModel {
         do {
             try preferencesStore.save(preferences)
         } catch {
-            notice = AppNotice(title: "Settings couldn’t be saved", message: error.localizedDescription)
+            notice = AppNotice(title: String(localized: "Settings couldn’t be saved"), message: error.localizedDescription)
         }
     }
 

@@ -78,16 +78,16 @@ struct PresetManagerView: View {
             switch sheet {
             case .create:
                 PresetNameSheet(
-                    title: "New Preset from Current Settings",
-                    actionTitle: "Save",
+                    title: String(localized: "New Preset from Current Settings"),
+                    actionTitle: String(localized: "Save"),
                     initialName: "",
                     validate: { model.presetLibrary.validateName($0) },
                     commit: { name in selection = (try? model.saveCurrentSettingsAsPreset(named: name))?.id }
                 )
             case .rename(let preset):
                 PresetNameSheet(
-                    title: "Rename Preset",
-                    actionTitle: "Rename",
+                    title: String(localized: "Rename Preset"),
+                    actionTitle: String(localized: "Rename"),
                     initialName: preset.name,
                     validate: { model.presetLibrary.validateName($0, excluding: preset.id) },
                     commit: { try? model.renamePreset(preset.id, to: $0) }
@@ -135,7 +135,7 @@ private struct PresetDetail: View {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(preset.name).font(.title2.weight(.semibold))
-                    Text("Updated \(preset.updatedAt.formatted(date: .abbreviated, time: .shortened))" + (preset.lastUsedAt.map { " · Last used \($0.formatted(date: .abbreviated, time: .omitted))" } ?? ""))
+                    Text(String(localized: "Updated \(preset.updatedAt.formatted(date: .abbreviated, time: .shortened))") + (preset.lastUsedAt.map { String(localized: " · Last used \($0.formatted(date: .abbreviated, time: .omitted))") } ?? ""))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let capabilities = model.capabilities, !capabilities.isAvailable(s.format) {
@@ -147,7 +147,7 @@ private struct PresetDetail: View {
                 LabeledContent("Format", value: s.formatSummary)
                 LabeledContent("Size", value: s.resize.summary)
                 if s.resize.mode != .original {
-                    LabeledContent("Upscaling", value: s.resize.allowUpscale ? "Allowed" : "Off")
+                    LabeledContent("Upscaling", value: s.resize.allowUpscale ? String(localized: "Allowed") : String(localized: "Off"))
                 }
                 LabeledContent("File names", value: namingSummary(s.naming))
                 LabeledContent("Subfolder", value: s.subfolder.mode == .custom ? s.subfolder.customName : s.subfolder.mode.displayName)
@@ -190,10 +190,10 @@ private struct PresetDetail: View {
 
     private func namingSummary(_ rule: FilenameRule) -> String {
         let base: String = switch rule.mode {
-        case .original: "Original name"
-        case .suffix: "Suffix “\(rule.suffix)”"
+        case .original: String(localized: "Original name")
+        case .suffix: String(localized: "Suffix “\(rule.suffix)”")
         case .template: rule.template
         }
-        return rule.webSafe ? "\(base), web-safe" : base
+        return rule.webSafe ? String(localized: "\(base), web-safe") : base
     }
 }

@@ -21,9 +21,9 @@ enum SubfolderResolver {
     static func errors(rule: SubfolderRule) -> [String] {
         guard rule.mode == .custom else { return [] }
         let trimmed = rule.customName.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.isEmpty { return ["Enter a subfolder name."] }
+        if trimmed.isEmpty { return [String(localized: "Enter a subfolder name.", bundle: .module)] }
         if trimmed.contains("/") || trimmed.contains(":") || trimmed == "." || trimmed == ".." {
-            return ["Subfolder name must be a single folder name without / or :."]
+            return [String(localized: "Subfolder name must be a single folder name without / or :.", bundle: .module)]
         }
         return []
     }

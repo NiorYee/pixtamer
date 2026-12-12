@@ -85,9 +85,9 @@ struct WelcomeView: View {
 
     @ViewBuilder
     private var benefits: some View {
-        Benefit(symbol: "arrow.down.right.and.arrow.up.left", title: "Responsive sizes", detail: "One source, every width you need, named consistently.")
-        Benefit(symbol: "slider.horizontal.3", title: "Reusable presets", detail: "Save a recipe once and apply it to the next batch.")
-        Benefit(symbol: "lock.shield", title: "Safe and local", detail: "Originals are never changed. Nothing is uploaded.")
+        Benefit(symbol: "arrow.down.right.and.arrow.up.left", title: String(localized: "Responsive sizes"), detail: String(localized: "One source, every width you need, named consistently."))
+        Benefit(symbol: "slider.horizontal.3", title: String(localized: "Reusable presets"), detail: String(localized: "Save a recipe once and apply it to the next batch."))
+        Benefit(symbol: "lock.shield", title: String(localized: "Safe and local"), detail: String(localized: "Originals are never changed. Nothing is uploaded."))
     }
 }
 

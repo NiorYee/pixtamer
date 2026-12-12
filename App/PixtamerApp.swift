@@ -72,10 +72,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let model, let session = model.exportSession, session.isRunning else { return .terminateNow }
         let alert = NSAlert()
-        alert.messageText = "Stop the export and quit?"
-        alert.informativeText = "Files that are already finished are kept. The image being written now is discarded, so no incomplete files are left behind."
-        alert.addButton(withTitle: "Stop and Quit")
-        alert.addButton(withTitle: "Keep Exporting")
+        alert.messageText = String(localized: "Stop the export and quit?")
+        alert.informativeText = String(localized: "Files that are already finished are kept. The image being written now is discarded, so no incomplete files are left behind.")
+        alert.addButton(withTitle: String(localized: "Stop and Quit"))
+        alert.addButton(withTitle: String(localized: "Keep Exporting"))
         guard alert.runModal() == .alertFirstButtonReturn else { return .terminateCancel }
         session.cancel()
         Task { @MainActor in

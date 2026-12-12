@@ -40,8 +40,8 @@ extension AppModel {
         let plan = ExportPlanner().plan(inputs: batch.inputs, settings: settings, destination: folder)
         guard plan.writeCount > 0 else {
             notice = AppNotice(
-                title: "Nothing to export",
-                message: "With the current settings every output would be skipped (for example, all images are smaller than the requested sizes and upscaling is off)."
+                title: String(localized: "Nothing to export"),
+                message: String(localized: "With the current settings every output would be skipped (for example, all images are smaller than the requested sizes and upscaling is off).")
             )
             return
         }

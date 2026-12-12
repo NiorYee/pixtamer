@@ -47,14 +47,14 @@ struct ImportReportView: View {
     }
 
     private var headline: String {
-        let rejected = Formatting.count(report.rejected.count, "file")
-        return report.added.isEmpty ? "\(rejected) couldn’t be added" : "Added \(Formatting.count(report.added.count, "image")). \(rejected) couldn’t be added."
+        let rejected = Formatting.files(report.rejected.count)
+        return report.added.isEmpty ? String(localized: "\(rejected) couldn’t be added") : String(localized: "Added \(Formatting.images(report.added.count)). \(rejected) couldn’t be added.")
     }
 
     private var detail: String {
-        var parts = ["The files below were skipped. Nothing on disk was changed."]
-        if report.duplicateCount > 0 { parts.append("\(Formatting.count(report.duplicateCount, "file")) already in the queue.") }
-        if report.ignoredNonImageCount > 0 { parts.append("\(Formatting.count(report.ignoredNonImageCount, "non-image file")) ignored.") }
+        var parts = [String(localized: "The files below were skipped. Nothing on disk was changed.")]
+        if report.duplicateCount > 0 { parts.append(String(localized: "\(Formatting.files(report.duplicateCount)) already in the queue.")) }
+        if report.ignoredNonImageCount > 0 { parts.append(String(localized: "\(Formatting.nonImageFiles(report.ignoredNonImageCount)) ignored.")) }
         return parts.joined(separator: " ")
     }
 }

@@ -83,10 +83,10 @@ public struct ResizeSettings: Codable, Hashable, Sendable {
 
         public var displayName: String {
             switch self {
-            case .original: "Original size"
-            case .fit: "Fit within"
-            case .exact: "Exact size"
-            case .widths: "Multiple widths"
+            case .original: String(localized: "Original size", bundle: .module)
+            case .fit: String(localized: "Fit within", bundle: .module)
+            case .exact: String(localized: "Exact size", bundle: .module)
+            case .widths: String(localized: "Multiple widths", bundle: .module)
             }
         }
     }
@@ -158,9 +158,9 @@ public struct FilenameRule: Codable, Hashable, Sendable {
 
         public var displayName: String {
             switch self {
-            case .original: "Original name"
-            case .suffix: "Add suffix"
-            case .template: "Template"
+            case .original: String(localized: "Original name", bundle: .module)
+            case .suffix: String(localized: "Add suffix", bundle: .module)
+            case .template: String(localized: "Template", bundle: .module)
             }
         }
     }
@@ -201,10 +201,10 @@ public struct SubfolderRule: Codable, Hashable, Sendable {
 
         public var displayName: String {
             switch self {
-            case .none: "None"
-            case .format: "By format (webp/)"
-            case .width: "By width (960w/)"
-            case .custom: "Custom name"
+            case .none: String(localized: "None", bundle: .module)
+            case .format: String(localized: "By format (webp/)", bundle: .module)
+            case .width: String(localized: "By width (960w/)", bundle: .module)
+            case .custom: String(localized: "Custom name", bundle: .module)
             }
         }
     }
@@ -241,17 +241,17 @@ public enum CollisionPolicy: String, Codable, CaseIterable, Sendable, Identifiab
 
     public var displayName: String {
         switch self {
-        case .rename: "Keep both (add number)"
-        case .skip: "Skip"
-        case .replace: "Replace existing file"
+        case .rename: String(localized: "Keep both (add number)", bundle: .module)
+        case .skip: String(localized: "Skip", bundle: .module)
+        case .replace: String(localized: "Replace existing file", bundle: .module)
         }
     }
 
     public var explanation: String {
         switch self {
-        case .rename: "If a file with the same name exists, a number is added, e.g. photo-1.webp."
-        case .skip: "If a file with the same name exists, that output is skipped and reported."
-        case .replace: "Existing files with the same name are replaced. Source images are never replaced."
+        case .rename: String(localized: "If a file with the same name exists, a number is added, e.g. photo-1.webp.", bundle: .module)
+        case .skip: String(localized: "If a file with the same name exists, that output is skipped and reported.", bundle: .module)
+        case .replace: String(localized: "Existing files with the same name are replaced. Source images are never replaced.", bundle: .module)
         }
     }
 }
@@ -268,17 +268,17 @@ public enum MetadataPolicy: String, Codable, CaseIterable, Sendable, Identifiabl
 
     public var displayName: String {
         switch self {
-        case .strip: "Remove metadata"
-        case .keepWithoutLocation: "Keep, remove GPS location"
-        case .keepAll: "Keep all metadata"
+        case .strip: String(localized: "Remove metadata", bundle: .module)
+        case .keepWithoutLocation: String(localized: "Keep, remove GPS location", bundle: .module)
+        case .keepAll: String(localized: "Keep all metadata", bundle: .module)
         }
     }
 
     public var explanation: String {
         switch self {
-        case .strip: "Removes camera, copyright and GPS data. Smallest files; recommended for the web."
-        case .keepWithoutLocation: "Keeps camera, copyright and caption data. Removes the GPS block."
-        case .keepAll: "Keeps EXIF, IPTC and GPS location data. Location can reveal where a photo was taken."
+        case .strip: String(localized: "Removes camera, copyright and GPS data. Smallest files; recommended for the web.", bundle: .module)
+        case .keepWithoutLocation: String(localized: "Keeps camera, copyright and caption data. Removes the GPS block.", bundle: .module)
+        case .keepAll: String(localized: "Keeps EXIF, IPTC and GPS location data. Location can reveal where a photo was taken.", bundle: .module)
         }
     }
 }

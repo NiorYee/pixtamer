@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "PixtamerKit",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "PixtamerKit", targets: ["PixtamerKit"]),
@@ -25,7 +26,8 @@ let package = Package(
         ),
         .target(
             name: "PixtamerKit",
-            dependencies: ["CWebP"]
+            dependencies: ["CWebP"],
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "PixtamerKitTests",

@@ -63,9 +63,9 @@ public enum ImportWarning: Hashable, Sendable {
     public var message: String {
         switch self {
         case .possiblyTruncated:
-            "The file may be incomplete or damaged. Check the output before using it."
+            String(localized: "The file may be incomplete or damaged. Check the output before using it.", bundle: .module)
         case .multipleFrames(let count):
-            "Contains \(count) frames. Only the first frame is exported."
+            String(localized: "Contains \(String(count)) frames. Only the first frame is exported.", bundle: .module)
         }
     }
 }
@@ -93,13 +93,13 @@ public enum ImportRejection: Error, Hashable, Sendable {
 
     public var message: String {
         switch self {
-        case .notAnImage: "Not an image file."
-        case .unsupportedImageType(let name): "\(name) images are not supported."
-        case .unreadable: "The file could not be read as an image. It may be damaged."
-        case .emptyFile: "The file is empty."
-        case .noAccess: "Pixtamer does not have permission to read this file."
-        case .missing: "The file no longer exists."
-        case .invalidDimensions: "The image reports no usable pixel dimensions."
+        case .notAnImage: String(localized: "Not an image file.", bundle: .module)
+        case .unsupportedImageType(let name): String(localized: "\(name) images are not supported.", bundle: .module)
+        case .unreadable: String(localized: "The file could not be read as an image. It may be damaged.", bundle: .module)
+        case .emptyFile: String(localized: "The file is empty.", bundle: .module)
+        case .noAccess: String(localized: "Pixtamer does not have permission to read this file.", bundle: .module)
+        case .missing: String(localized: "The file no longer exists.", bundle: .module)
+        case .invalidDimensions: String(localized: "The image reports no usable pixel dimensions.", bundle: .module)
         }
     }
 }

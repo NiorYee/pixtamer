@@ -25,7 +25,7 @@ struct OptionalPixelField: View {
 
     var body: some View {
         LabeledContent(title) {
-            NumberTextField(title: title, text: $text, prompt: "No limit")
+            NumberTextField(title: title, text: $text, prompt: String(localized: "No limit"))
         }
         .onAppear { text = value.map(String.init) ?? "" }
         .onChange(of: value) { if Int(text) != value { text = value.map(String.init) ?? "" } }
@@ -107,7 +107,7 @@ struct WidthsEditor: View {
         var values: [Int] = []
         for part in parts {
             guard let value = Int(part), (1...ResizeSettings.maxRequestedDimension).contains(value) else {
-                entryError = "“\(part)” isn’t a width between 1 and \(ResizeSettings.maxRequestedDimension)."
+                entryError = String(localized: "“\(part)” isn’t a width between 1 and \(String(ResizeSettings.maxRequestedDimension)).")
                 return
             }
             values.append(value)
@@ -129,7 +129,7 @@ struct FilenamePreview: View {
     var body: some View {
         let sample = Array(model.batch.selectedOrAll.prefix(3))
         if sample.isEmpty {
-            Caption("Add images to preview file names.")
+            Caption(String(localized: "Add images to preview file names."))
         } else {
             let placeholder = URL(fileURLWithPath: "/PixtamerPreview", isDirectory: true)
             let plan = ExportPlanner(fileExists: { _ in false }).plan(inputs: sample.map(\.input), settings: model.settings, destination: placeholder)
@@ -148,7 +148,7 @@ struct FilenamePreview: View {
                 if plan.variants.count > 6 {
                     Text("…").font(.caption).foregroundStyle(.secondary)
                 }
-                Text("\(Formatting.count(model.batch.items.count, "image")) → \(Formatting.count(model.plannedOutputCount, "file"))")
+                Text("\(Formatting.images(model.batch.items.count)) → \(Formatting.files(model.plannedOutputCount))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()

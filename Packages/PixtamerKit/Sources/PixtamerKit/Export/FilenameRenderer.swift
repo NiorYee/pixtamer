@@ -28,11 +28,11 @@ public enum FilenameToken: String, CaseIterable, Sendable {
 
     public var help: String {
         switch self {
-        case .name: "Source file name without extension"
-        case .width: "Output width in pixels"
-        case .height: "Output height in pixels"
-        case .format: "Output format, e.g. webp"
-        case .index: "Position in the batch, zero-padded"
+        case .name: String(localized: "Source file name without extension", bundle: .module)
+        case .width: String(localized: "Output width in pixels", bundle: .module)
+        case .height: String(localized: "Output height in pixels", bundle: .module)
+        case .format: String(localized: "Output format, e.g. webp", bundle: .module)
+        case .index: String(localized: "Position in the batch, zero-padded", bundle: .module)
         }
     }
 }
@@ -99,10 +99,10 @@ public enum FilenameRenderer {
         var errors: [String] = []
         let trimmed = template.trimmingCharacters(in: .whitespaces)
         if trimmed.isEmpty {
-            return ["Enter a template, for example {name}-{width}w."]
+            return [String(localized: "Enter a template, for example {name}-{width}w.", bundle: .module)]
         }
         if template.contains("/") || template.contains(":") || template.contains("\\") {
-            errors.append("Templates can’t contain / : or \\. Use the Subfolder option to organise files.")
+            errors.append(String(localized: "Templates can’t contain / : or \\. Use the Subfolder option to organise files.", bundle: .module))
         }
         var unknown: [String] = []
         var depth = 0
@@ -110,24 +110,24 @@ public enum FilenameRenderer {
         for character in template {
             switch character {
             case "{":
-                if depth > 0 { errors.append("Unbalanced braces in template."); return errors }
+                if depth > 0 { errors.append(String(localized: "Unbalanced braces in template.", bundle: .module)); return errors }
                 depth = 1
                 current = ""
             case "}":
-                if depth == 0 { errors.append("Unbalanced braces in template."); return errors }
+                if depth == 0 { errors.append(String(localized: "Unbalanced braces in template.", bundle: .module)); return errors }
                 depth = 0
                 if FilenameToken(rawValue: current) == nil { unknown.append("{\(current)}") }
             default:
                 if depth > 0 { current.append(character) }
             }
         }
-        if depth > 0 { errors.append("Unbalanced braces in template.") }
+        if depth > 0 { errors.append(String(localized: "Unbalanced braces in template.", bundle: .module)) }
         if !unknown.isEmpty {
             let available = FilenameToken.allCases.map(\.placeholder).joined(separator: " ")
-            errors.append("Unknown token \(unknown.joined(separator: ", ")). Available: \(available)")
+            errors.append(String(localized: "Unknown token \(unknown.joined(separator: ", ")). Available: \(available)", bundle: .module))
         }
         if multipleWidths && !template.contains(FilenameToken.width.placeholder) {
-            errors.append("Include {width} so each width gets its own file name.")
+            errors.append(String(localized: "Include {width} so each width gets its own file name.", bundle: .module))
         }
         return errors
     }
@@ -135,7 +135,7 @@ public enum FilenameRenderer {
     /// Warnings that do not block export.
     public static func templateWarnings(_ template: String) -> [String] {
         if !template.contains(FilenameToken.name.placeholder) && !template.contains(FilenameToken.index.placeholder) {
-            return ["Without {name} or {index}, outputs from different images share a name and get numbered."]
+            return [String(localized: "Without {name} or {index}, outputs from different images share a name and get numbered.", bundle: .module)]
         }
         return []
     }

@@ -28,7 +28,7 @@ struct SettingsView: View {
                     ForEach(ResizeSettings.Mode.allCases) { Text($0.displayName).tag($0) }
                 }
                 if model.preferences.defaultExportSettings.resize.mode == .fit {
-                    OptionalPixelField(title: "Max width", value: defaults(\.resize.maxWidth))
+                    OptionalPixelField(title: String(localized: "Max width"), value: defaults(\.resize.maxWidth))
                 }
                 Toggle("Do not upscale", isOn: Binding(
                     get: { !model.preferences.defaultExportSettings.resize.allowUpscale },
@@ -59,8 +59,8 @@ struct SettingsView: View {
                     ForEach(AppPreferences.DestinationBehavior.allCases) { Text($0.displayName).tag($0) }
                 }
                 Caption(model.preferences.destinationBehavior == .rememberLast
-                    ? "Pixtamer keeps access to the last folder you chose so it is ready after relaunch. No other folders are accessible."
-                    : "You’re asked for a folder on the first export after launch. Pixtamer keeps no access to folders after you quit.")
+                    ? String(localized: "Pixtamer keeps access to the last folder you chose so it is ready after relaunch. No other folders are accessible.")
+                    : String(localized: "You’re asked for a folder on the first export after launch. Pixtamer keeps no access to folders after you quit."))
                 if model.preferences.destinationBehavior == .rememberLast, let name = model.destination.displayName {
                     LabeledContent("Remembered folder", value: name)
                 }

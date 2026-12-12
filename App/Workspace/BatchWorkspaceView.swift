@@ -58,7 +58,7 @@ struct BatchWorkspaceView: View {
 
     private var subtitle: String {
         guard !model.batch.isEmpty else { return "" }
-        return "\(Formatting.count(model.batch.items.count, "image")) · \(Formatting.bytes(model.batch.totalBytes))"
+        return "\(Formatting.images(model.batch.items.count)) · \(Formatting.bytes(model.batch.totalBytes))"
     }
 
     @ToolbarContentBuilder
@@ -94,7 +94,7 @@ struct BatchWorkspaceView: View {
                     .labelStyle(.titleAndIcon)
             }
             .buttonStyle(.borderedProminent)
-            .help(model.exportBlockers.first ?? "Export \(Formatting.count(model.plannedOutputCount, "file")) (⌘E)")
+            .help(model.exportBlockers.first ?? String(localized: "Export \(Formatting.files(model.plannedOutputCount)) (⌘E)"))
             .disabled(!model.canStartExport)
         }
     }
@@ -132,7 +132,7 @@ struct BatchStatusBar: View {
     var body: some View {
         HStack(spacing: 14) {
             Label {
-                Text("\(Formatting.count(model.batch.items.count, "image")) → \(Formatting.count(model.plannedOutputCount, "file"))")
+                Text("\(Formatting.images(model.batch.items.count)) → \(Formatting.files(model.plannedOutputCount))")
                     .monospacedDigit()
             } icon: {
                 Image(systemName: "photo.on.rectangle")
@@ -149,11 +149,11 @@ struct BatchStatusBar: View {
             Button {
                 model.chooseDestination()
             } label: {
-                Label(model.destination.displayName ?? "Choose Export Folder…", systemImage: "folder")
+                Label(model.destination.displayName ?? String(localized: "Choose Export Folder…"), systemImage: "folder")
                     .lineLimit(1)
             }
             .buttonStyle(.borderless)
-            .help(model.destination.url?.path ?? "Choose where exported files are saved")
+            .help(model.destination.url?.path ?? String(localized: "Choose where exported files are saved"))
         }
         .font(.callout)
         .padding(.horizontal, 12)

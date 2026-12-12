@@ -22,11 +22,11 @@ extension ExportSettings {
         var issues: [ValidationIssue] = []
 
         if !availableFormats.contains(format) {
-            issues.append(.init(.format, .error, "\(format.displayName) export isn’t available on this Mac. Choose another format."))
+            issues.append(.init(.format, .error, String(localized: "\(format.displayName) export isn’t available on this Mac. Choose another format.", bundle: .module)))
         }
 
         if format.usesQuality(webpLossless: webpLossless) && !Self.qualityRange.contains(quality) {
-            issues.append(.init(.quality, .error, "Quality must be between 1 and 100."))
+            issues.append(.init(.quality, .error, String(localized: "Quality must be between 1 and 100.", bundle: .module)))
         }
 
         issues += resize.validate(format: format)
@@ -41,9 +41,9 @@ extension ExportSettings {
         }
         if naming.mode == .suffix {
             if naming.suffix.contains("/") || naming.suffix.contains(":") {
-                issues.append(.init(.naming, .error, "Suffix can’t contain / or :."))
+                issues.append(.init(.naming, .error, String(localized: "Suffix can’t contain / or :.", bundle: .module)))
             } else if naming.suffix.trimmingCharacters(in: .whitespaces).isEmpty {
-                issues.append(.init(.naming, .warning, "Suffix is empty, so names match the originals."))
+                issues.append(.init(.naming, .warning, String(localized: "Suffix is empty, so names match the originals.", bundle: .module)))
             }
         }
 
@@ -52,7 +52,7 @@ extension ExportSettings {
         }
 
         if metadata != .strip && !format.supportsMetadata {
-            issues.append(.init(.metadata, .warning, "\(format.displayName) export removes metadata in this version."))
+            issues.append(.init(.metadata, .warning, String(localized: "\(format.displayName) export removes metadata in this version.", bundle: .module)))
         }
         return issues
     }
@@ -65,9 +65,9 @@ extension ResizeSettings {
         func check(_ value: Int?, _ label: String, field: ValidationIssue.Field = .resize) {
             guard let value else { return }
             if value < 1 {
-                issues.append(.init(field, .error, "\(label) must be at least 1 px."))
+                issues.append(.init(field, .error, String(localized: "\(label) must be at least 1 px.", bundle: .module)))
             } else if value > limit {
-                issues.append(.init(field, .error, "\(label) can’t exceed \(limit) px for \(format.displayName)."))
+                issues.append(.init(field, .error, String(localized: "\(label) can’t exceed \(String(limit)) px for \(format.displayName).", bundle: .module)))
             }
         }
 
@@ -75,26 +75,26 @@ extension ResizeSettings {
         case .original:
             break
         case .fit:
-            check(maxWidth, "Maximum width")
-            check(maxHeight, "Maximum height")
+            check(maxWidth, String(localized: "Maximum width", bundle: .module))
+            check(maxHeight, String(localized: "Maximum height", bundle: .module))
             if maxWidth == nil && maxHeight == nil {
-                issues.append(.init(.resize, .warning, "No maximum set, so images keep their original size."))
+                issues.append(.init(.resize, .warning, String(localized: "No maximum set, so images keep their original size.", bundle: .module)))
             }
         case .exact:
-            check(exactWidth, "Width")
-            check(exactHeight, "Height")
+            check(exactWidth, String(localized: "Width", bundle: .module))
+            check(exactHeight, String(localized: "Height", bundle: .module))
             if !preserveAspectRatio {
-                issues.append(.init(.resize, .warning, "Images with a different shape will be stretched."))
+                issues.append(.init(.resize, .warning, String(localized: "Images with a different shape will be stretched.", bundle: .module)))
             }
         case .widths:
             if widths.isEmpty {
-                issues.append(.init(.widths, .error, "Add at least one width."))
+                issues.append(.init(.widths, .error, String(localized: "Add at least one width.", bundle: .module)))
             }
             for width in widths {
-                check(width, "Width \(width)", field: .widths)
+                check(width, String(localized: "Width \(String(width))", bundle: .module), field: .widths)
             }
             if Set(widths).count != widths.count {
-                issues.append(.init(.widths, .warning, "Duplicate widths are exported once."))
+                issues.append(.init(.widths, .warning, String(localized: "Duplicate widths are exported once.", bundle: .module)))
             }
         }
         return issues

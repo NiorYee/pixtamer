@@ -34,7 +34,7 @@ struct ExportInspectorView: View {
                 if model.settings.format.usesQuality(webpLossless: model.settings.webpLossless) {
                     QualityControl(quality: $model.settings.quality)
                 } else {
-                    Caption("Lossless: every pixel is kept. Quality doesn’t apply.")
+                    Caption(String(localized: "Lossless: every pixel is kept. Quality doesn’t apply."))
                 }
                 IssueList(issues: issues.messages(for: .format) + issues.messages(for: .quality))
             }
@@ -53,7 +53,7 @@ struct ExportInspectorView: View {
                 if model.settings.format.supportsMetadata {
                     Caption(model.settings.metadata.explanation)
                 } else {
-                    Caption("\(model.settings.format.displayName) export always removes metadata in this version. Colours are converted to sRGB.")
+                    Caption(String(localized: "\(model.settings.format.displayName) export always removes metadata in this version. Colours are converted to sRGB."))
                 }
                 IssueList(issues: issues.messages(for: .metadata).filter { _ in model.settings.format.supportsMetadata })
             }
@@ -61,8 +61,8 @@ struct ExportInspectorView: View {
         .formStyle(.grouped)
         .sheet(isPresented: $isSavingPreset) {
             PresetNameSheet(
-                title: "Save as Preset",
-                actionTitle: "Save",
+                title: String(localized: "Save as Preset"),
+                actionTitle: String(localized: "Save"),
                 initialName: "",
                 validate: { model.presetLibrary.validateName($0) },
                 commit: { _ = try? model.saveCurrentSettingsAsPreset(named: $0) }
@@ -140,8 +140,8 @@ private struct PresetSection: View {
     }
 
     private var presetLabel: String {
-        guard let preset = model.appliedPreset else { return "Custom settings" }
-        return model.settingsDifferFromAppliedPreset ? "\(preset.name) (edited)" : preset.name
+        guard let preset = model.appliedPreset else { return String(localized: "Custom settings") }
+        return model.settingsDifferFromAppliedPreset ? String(localized: "\(preset.name) (edited)") : preset.name
     }
 }
 
@@ -159,7 +159,7 @@ private struct QualityControl: View {
                         .frame(width: 28, alignment: .trailing)
                 }
             }
-            Caption("Higher keeps more detail. The size saved depends on each image.")
+            Caption(String(localized: "Higher keeps more detail. The size saved depends on each image."))
         }
     }
 }
@@ -176,21 +176,21 @@ private struct ResizeSection: View {
             }
             switch model.settings.resize.mode {
             case .original:
-                Caption("Pixel dimensions stay the same.")
+                Caption(String(localized: "Pixel dimensions stay the same."))
             case .fit:
-                OptionalPixelField(title: "Max width", value: $model.settings.resize.maxWidth)
-                OptionalPixelField(title: "Max height", value: $model.settings.resize.maxHeight)
-                Caption("Scales down to fit. Aspect ratio is always kept. Leave a field empty for no limit.")
+                OptionalPixelField(title: String(localized: "Max width"), value: $model.settings.resize.maxWidth)
+                OptionalPixelField(title: String(localized: "Max height"), value: $model.settings.resize.maxHeight)
+                Caption(String(localized: "Scales down to fit. Aspect ratio is always kept. Leave a field empty for no limit."))
             case .exact:
-                PixelField(title: "Width", value: $model.settings.resize.exactWidth)
-                PixelField(title: "Height", value: $model.settings.resize.exactHeight)
+                PixelField(title: String(localized: "Width"), value: $model.settings.resize.exactWidth)
+                PixelField(title: String(localized: "Height"), value: $model.settings.resize.exactHeight)
                 Toggle("Preserve aspect ratio", isOn: $model.settings.resize.preserveAspectRatio)
                 Caption(model.settings.resize.preserveAspectRatio
-                    ? "Fills the size and crops the overflow from the centre."
-                    : "Stretches each image to exactly this size.")
+                    ? String(localized: "Fills the size and crops the overflow from the centre.")
+                    : String(localized: "Stretches each image to exactly this size."))
             case .widths:
                 WidthsEditor(widths: $model.settings.resize.widths)
-                Caption("Each image is exported once per width. Heights follow the aspect ratio.")
+                Caption(String(localized: "Each image is exported once per width. Heights follow the aspect ratio."))
             }
             if model.settings.resize.mode != .original {
                 Toggle("Do not upscale", isOn: Binding(
@@ -216,7 +216,7 @@ private struct ResizeSection: View {
             }.count
         }
         guard skipped > 0 else { return nil }
-        return "\(Formatting.count(skipped, "output")) will be skipped because the source is too small."
+        return String(localized: "\(Formatting.outputs(skipped)) will be skipped because the source is too small.")
     }
 }
 
@@ -258,7 +258,7 @@ private struct NamingSection: View {
             Toggle("Web-safe names", isOn: $model.settings.naming.webSafe)
                 .help("Lowercase letters, numbers and hyphens only, e.g. “Product Photo.JPG” → “product-photo.webp”.")
             if model.settings.resize.mode == .widths && model.settings.naming.mode != .template {
-                Caption("The width is added to each name, e.g. -960w.")
+                Caption(String(localized: "The width is added to each name, e.g. -960w."))
             }
             FilenamePreview()
             IssueList(issues: issues)
@@ -324,7 +324,7 @@ struct IssueList: View {
                 .font(.caption)
                 .foregroundStyle(issue.severity == .error ? .red : .orange)
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityLabel("\(issue.severity == .error ? "Error" : "Warning"): \(issue.message)")
+                .accessibilityLabel("\(issue.severity == .error ? String(localized: "Error") : String(localized: "Warning")): \(issue.message)")
         }
     }
 }

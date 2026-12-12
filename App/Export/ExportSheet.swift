@@ -45,7 +45,7 @@ struct ExportProgressView: View {
                 }
                 .font(.callout)
                 if session.state == .cancelling {
-                    Caption("Finishing the files already being written. Nothing incomplete is kept.")
+                    Caption(String(localized: "Finishing the files already being written. Nothing incomplete is kept."))
                 }
             }
 
@@ -92,11 +92,11 @@ private struct JobList: View {
     private func detail(_ job: PlannedJob, _ status: ExportSession.JobStatus) -> String {
         let results = session.resultsByInput[job.id] ?? []
         switch status {
-        case .waiting: return Formatting.count(job.variants.count, "output")
-        case .processing: return "Working…"
+        case .waiting: return Formatting.outputs(job.variants.count)
+        case .processing: return String(localized: "Working…")
         case .failed, .partial:
             let first = results.lazy.compactMap { if case .failed(let f) = $0.outcome { f.message } else { nil } }.first
-            return first ?? "Failed"
+            return first ?? String(localized: "Failed")
         default:
             let bytes = results.reduce(Int64(0)) { if case .written(let f) = $1.outcome { $0 + f.bytes } else { $0 } }
             return bytes > 0 ? Formatting.bytes(bytes) : ""
@@ -148,11 +148,11 @@ struct ExportResultsView: View {
 
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 8) {
                 GridRow {
-                    Stat(title: "Exported", value: "\(summary.writtenCount)", tint: .primary)
-                    Stat(title: "Skipped", value: "\(summary.skippedCount)", tint: summary.skippedCount > 0 ? .orange : .secondary)
-                    Stat(title: "Failed", value: "\(summary.failedCount)", tint: summary.failedCount > 0 ? .red : .secondary)
+                    Stat(title: String(localized: "Exported"), value: "\(summary.writtenCount)", tint: .primary)
+                    Stat(title: String(localized: "Skipped"), value: "\(summary.skippedCount)", tint: summary.skippedCount > 0 ? .orange : .secondary)
+                    Stat(title: String(localized: "Failed"), value: "\(summary.failedCount)", tint: summary.failedCount > 0 ? .red : .secondary)
                     if summary.cancelledCount > 0 {
-                        Stat(title: "Not processed", value: "\(summary.cancelledCount)", tint: .secondary)
+                        Stat(title: String(localized: "Not processed"), value: "\(summary.cancelledCount)", tint: .secondary)
                     }
                 }
             }
@@ -209,11 +209,11 @@ struct ExportResultsView: View {
     }
 
     private func headline(_ s: BatchSummary) -> String {
-        if session.wasCancelled { return "Export cancelled" }
-        if s.writtenCount == 0 && s.failedCount > 0 { return "Export failed" }
-        if s.failedCount > 0 { return "Exported with problems" }
-        if s.writtenCount == 0 { return "Nothing was exported" }
-        return "Export complete"
+        if session.wasCancelled { return String(localized: "Export cancelled") }
+        if s.writtenCount == 0 && s.failedCount > 0 { return String(localized: "Export failed") }
+        if s.failedCount > 0 { return String(localized: "Exported with problems") }
+        if s.writtenCount == 0 { return String(localized: "Nothing was exported") }
+        return String(localized: "Export complete")
     }
 
     private func headlineSymbol(_ s: BatchSummary) -> String {
@@ -261,8 +261,8 @@ private struct SizeComparison: View {
             }
             .font(.title3)
             Text(summary.bytesSaved >= 0
-                 ? "\(Formatting.bytes(summary.bytesSaved)) saved. Originals of \(Formatting.count(summary.sourcesExported, "exported image")) compared with every file written."
-                 : "Outputs are \(Formatting.bytes(-summary.bytesSaved)) larger than the originals. This is common for PNG photos or upscaled images.")
+                 ? String(localized: "\(Formatting.bytes(summary.bytesSaved)) saved. Originals of \(Formatting.exportedImages(summary.sourcesExported)) compared with every file written.")
+                 : String(localized: "Outputs are \(Formatting.bytes(-summary.bytesSaved)) larger than the originals. This is common for PNG photos or upscaled images."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -305,12 +305,12 @@ private struct ResultList: View {
     }
 
     private func detail(_ result: VariantResult) -> String {
-        var parts: [String] = ["From \(result.inputFileName)"]
+        var parts: [String] = [String(localized: "From \(result.inputFileName)")]
         switch result.outcome {
         case .written(let file): parts.append(file.pixelSize.description)
         case .skipped(let reason): parts.append(reason.message)
         case .failed(let failure): parts.append("\(failure.message) [\(failure.code.rawValue)]")
-        case .cancelled: parts.append("Not processed because the export was cancelled.")
+        case .cancelled: parts.append(String(localized: "Not processed because the export was cancelled."))
         }
         parts += result.notes
         return parts.joined(separator: " · ")

@@ -61,9 +61,9 @@ struct RecentExportsView: View {
     }
 
     private func filesText(_ entry: RecentExport) -> String {
-        var text = "\(entry.summary.writtenCount) exported"
-        if entry.summary.failedCount > 0 { text += ", \(entry.summary.failedCount) failed" }
-        if entry.cancelled { text += " (cancelled)" }
+        var text = String(localized: "\(entry.summary.writtenCount) exported")
+        if entry.summary.failedCount > 0 { text += String(localized: ", \(entry.summary.failedCount) failed") }
+        if entry.cancelled { text += String(localized: " (cancelled)") }
         return text
     }
 

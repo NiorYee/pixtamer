@@ -14,8 +14,8 @@ public struct AppPreferences: Codable, Hashable, Sendable {
 
         public var displayName: String {
             switch self {
-            case .askEachTime: "Choose a folder each session"
-            case .rememberLast: "Remember the last export folder"
+            case .askEachTime: String(localized: "Choose a folder each session", bundle: .module)
+            case .rememberLast: String(localized: "Remember the last export folder", bundle: .module)
             }
         }
     }
@@ -25,9 +25,9 @@ public struct AppPreferences: Codable, Hashable, Sendable {
         public var id: String { rawValue }
         public var displayName: String {
             switch self {
-            case .system: "System"
-            case .light: "Light"
-            case .dark: "Dark"
+            case .system: String(localized: "System", bundle: .module)
+            case .light: String(localized: "Light", bundle: .module)
+            case .dark: String(localized: "Dark", bundle: .module)
             }
         }
     }

@@ -11,9 +11,9 @@ import ImageIO
 enum ImageRenderer {
     static func render(source: CGImageSource, sourceSize: PixelSize, plan: VariantPlan, format: OutputFormat) throws(ExportFailure) -> CGImage {
         let output = plan.outputSize
-        guard output.isValid else { throw ExportFailure(.decodeFailed, "Invalid output size \(output).") }
+        guard output.isValid else { throw ExportFailure(.decodeFailed, String(localized: "Invalid output size \(output.description).", bundle: .module)) }
         if output.width > format.maxDimension || output.height > format.maxDimension {
-            throw ExportFailure(.dimensionsTooLarge, "\(format.displayName) supports up to \(format.maxDimension) px on each side; this output would be \(output).")
+            throw ExportFailure(.dimensionsTooLarge, String(localized: "\(format.displayName) supports up to \(String(format.maxDimension)) px on each side; this output would be \(output.description).", bundle: .module))
         }
 
         let drawRect = drawRect(source: sourceSize, plan: plan)
@@ -27,12 +27,12 @@ enum ImageRenderer {
             kCGImageSourceShouldCacheImmediately: true,
         ]
         guard let decoded = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
-            throw ExportFailure(.decodeFailed, "The image data could not be decoded. The file may be damaged.")
+            throw ExportFailure(.decodeFailed, String(localized: "The image data could not be decoded. The file may be damaged.", bundle: .module))
         }
 
         let keepAlpha = format.supportsTransparency && decoded.hasAlphaChannel
         guard let context = makeContext(size: output, preferredSpace: decoded.colorSpace, format: format, alpha: keepAlpha) else {
-            throw ExportFailure(.decodeFailed, "Not enough memory to render a \(output) image.")
+            throw ExportFailure(.decodeFailed, String(localized: "Not enough memory to render a \(output.description) image.", bundle: .module))
         }
         if !keepAlpha {
             // JPEG has no transparency: composite onto white rather than the black CG would use.
@@ -42,7 +42,7 @@ enum ImageRenderer {
         context.interpolationQuality = .high
         context.draw(decoded, in: drawRect)
         guard let rendered = context.makeImage() else {
-            throw ExportFailure(.decodeFailed, "Rendering the resized image failed.")
+            throw ExportFailure(.decodeFailed, String(localized: "Rendering the resized image failed.", bundle: .module))
         }
         return rendered
     }

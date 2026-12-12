@@ -12,10 +12,10 @@ public enum PlanNote: Hashable, Sendable {
 
     public var message: String {
         switch self {
-        case .renamedExisting(let name): "\(name) already existed, so a number was added."
-        case .renamedDuplicateInBatch(let name): "Another image in this batch also produces \(name), so a number was added."
-        case .renamedToProtectSource(let name): "\(name) is a source image, so a number was added to avoid replacing it."
-        case .replacesExisting: "Replaces an existing file."
+        case .renamedExisting(let name): String(localized: "\(name) already existed, so a number was added.", bundle: .module)
+        case .renamedDuplicateInBatch(let name): String(localized: "Another image in this batch also produces \(name), so a number was added.", bundle: .module)
+        case .renamedToProtectSource(let name): String(localized: "\(name) is a source image, so a number was added to avoid replacing it.", bundle: .module)
+        case .replacesExisting: String(localized: "Replaces an existing file.", bundle: .module)
         }
     }
 }

@@ -63,10 +63,10 @@ public enum OutputFormat: String, Codable, CaseIterable, Sendable, Identifiable 
 
     public var summary: String {
         switch self {
-        case .jpeg: "Lossy. Best for photos. Transparent areas are filled with white."
-        case .png: "Lossless. Keeps transparency. Large for photos."
-        case .webp: "Lossy or lossless. Keeps transparency. Widely supported by browsers."
-        case .avif: "Lossy. Keeps transparency. Often smallest, slower to encode, newer browsers only."
+        case .jpeg: String(localized: "Lossy. Best for photos. Transparent areas are filled with white.", bundle: .module)
+        case .png: String(localized: "Lossless. Keeps transparency. Large for photos.", bundle: .module)
+        case .webp: String(localized: "Lossy or lossless. Keeps transparency. Widely supported by browsers.", bundle: .module)
+        case .avif: String(localized: "Lossy. Keeps transparency. Often smallest, slower to encode, newer browsers only.", bundle: .module)
         }
     }
 }

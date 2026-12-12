@@ -1,0 +1,238 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ already existed, so a number was added." : {},
+    "%@ appeared while exporting, so a number was added." : {},
+    "%@ can’t exceed %@ px for %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ can’t exceed %2$@ px for %3$@."
+          }
+        }
+      }
+    },
+    "%@ changed after it was added. Remove it and add it again." : {},
+    "%@ copy" : {},
+    "%@ could not be re-opened after writing." : {},
+    "%@ could not be read. It may be damaged or no longer accessible." : {},
+    "%@ encoder could not write this image." : {},
+    "%@ encoding isn’t available in this build." : {},
+    "%@ encoding isn’t available on this Mac." : {},
+    "%@ export isn’t available on this Mac. Choose another format." : {},
+    "%@ export removes metadata in this version." : {},
+    "%@ has unexpected dimensions %@×%@; expected %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ has unexpected dimensions %2$@×%3$@; expected %4$@."
+          }
+        }
+      }
+    },
+    "%@ images are not supported." : {},
+    "%@ is a source image, so a number was added to avoid replacing it." : {},
+    "%@ must be at least 1 px." : {},
+    "%@ px" : {},
+    "%@ supports up to %@ px on each side; this output would be %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ supports up to %2$@ px on each side; this output would be %3$@."
+          }
+        }
+      }
+    },
+    "%@ was moved or deleted after it was added." : {},
+    "%@ was written as %@ instead of %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ was written as %2$@ instead of %3$@."
+          }
+        }
+      }
+    },
+    "%@ was written but could not be decoded." : {},
+    "%@w skipped: source is only %@ px wide and upscaling is off." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@w skipped: source is only %2$@ px wide and upscaling is off."
+          }
+        }
+      }
+    },
+    "A preset with this name already exists." : {},
+    "Add at least one width." : {},
+    "Add suffix" : {},
+    "Another image in this batch also produces %@, so a number was added." : {},
+    "By format (webp/)" : {},
+    "By width (960w/)" : {},
+    "Choose a folder each session" : {},
+    "Contains %@ frames. Only the first frame is exported." : {},
+    "Could not prepare pixels for WebP encoding." : {},
+    "Couldn’t create the folder “%@”. Check that the destination is writable." : {},
+    "Couldn’t find a free name for %@." : {},
+    "Couldn’t save %@: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Couldn’t save %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "Couldn’t write %@: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Couldn’t write %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "Custom name" : {},
+    "Dark" : {},
+    "Duplicate widths are exported once." : {},
+    "Enter a name." : {},
+    "Enter a subfolder name." : {},
+    "Enter a template, for example {name}-{width}w." : {},
+    "Exact size" : {},
+    "Existing files with the same name are replaced. Source images are never replaced." : {},
+    "Fit %@ px tall" : {},
+    "Fit %@ px wide" : {},
+    "Fit %@×%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fit %1$@×%2$@"
+          }
+        }
+      }
+    },
+    "Fit within" : {},
+    "Height" : {},
+    "If a file with the same name exists, a number is added, e.g. photo-1.webp." : {},
+    "If a file with the same name exists, that output is skipped and reported." : {},
+    "Images with a different shape will be stretched." : {},
+    "Include {width} so each width gets its own file name." : {},
+    "Invalid WebP settings." : {},
+    "Invalid output size %@." : {},
+    "Keep all metadata" : {},
+    "Keep both (add number)" : {},
+    "Keep, remove GPS location" : {},
+    "Keeps EXIF, IPTC and GPS location data. Location can reveal where a photo was taken." : {},
+    "Keeps camera, copyright and caption data. Removes the GPS block." : {},
+    "Light" : {},
+    "Lossless. Keeps transparency. Large for photos." : {},
+    "Lossy or lossless. Keeps transparency. Widely supported by browsers." : {},
+    "Lossy. Best for photos. Transparent areas are filled with white." : {},
+    "Lossy. Keeps transparency. Often smallest, slower to encode, newer browsers only." : {},
+    "Maximum height" : {},
+    "Maximum width" : {},
+    "Multiple widths" : {},
+    "No encoder in this build." : {},
+    "No maximum set, so images keep their original size." : {},
+    "No widths" : {},
+    "None" : {},
+    "Not an image file." : {},
+    "Not enough memory to encode this image as WebP." : {},
+    "Not enough memory to render a %@ image." : {},
+    "Original name" : {},
+    "Original size" : {},
+    "Output format, e.g. webp" : {},
+    "Output height in pixels" : {},
+    "Output width in pixels" : {},
+    "Pixtamer does not have permission to read this file." : {},
+    "Position in the batch, zero-padded" : {},
+    "Presets were saved by a newer Pixtamer (format %lld). Changes won’t be saved in this version." : {},
+    "Probe encode failed: %@" : {},
+    "Probe image could not be created." : {},
+    "Probe output did not decode correctly." : {},
+    "Probe output lost transparency." : {},
+    "Product Images — JPEG 1200px" : {},
+    "Quality must be between 1 and 100." : {},
+    "Refused to replace the source image %@." : {},
+    "Remember the last export folder" : {},
+    "Remove metadata" : {},
+    "Removes camera, copyright and GPS data. Smallest files; recommended for the web." : {},
+    "Rendering the resized image failed." : {},
+    "Replace existing file" : {},
+    "Replaces an existing file." : {},
+    "Responsive — 480/960/1440px" : {},
+    "Skip" : {
+      "comment" : "Choice for what to do when a file already exists."
+    },
+    "Skipped: %@ already exists." : {},
+    "Skipped: source %@ is smaller than %@ and upscaling is off." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Skipped: source %1$@ is smaller than %2$@ and upscaling is off."
+          }
+        }
+      }
+    },
+    "Source file name without extension" : {},
+    "Subfolder name must be a single folder name without / or :." : {},
+    "Suffix can’t contain / or :." : {},
+    "Suffix is empty, so names match the originals." : {},
+    "System" : {},
+    "Template" : {},
+    "Templates can’t contain / : or \\. Use the Subfolder option to organise files." : {},
+    "The bundled WebP encoder failed to initialise." : {},
+    "The file could not be read as an image. It may be damaged." : {},
+    "The file is empty." : {},
+    "The file may be incomplete or damaged. Check the output before using it." : {},
+    "The file no longer exists." : {},
+    "The image data could not be decoded. The file may be damaged." : {},
+    "The image reports no usable pixel dimensions." : {},
+    "The preset file was damaged and was moved aside as %@. Starter presets were restored." : {},
+    "The preset file was damaged. Starter presets were restored." : {},
+    "This version of macOS can’t read %@, so outputs can’t be verified." : {},
+    "This version of macOS can’t write %@." : {},
+    "Unbalanced braces in template." : {},
+    "Unknown token %@. Available: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unknown token %1$@. Available: %2$@"
+          }
+        }
+      }
+    },
+    "Use %@ characters or fewer." : {},
+    "Verified by encode/decode probe." : {},
+    "Web — WebP 1600px" : {},
+    "WebP encoding failed (libwebp error %@)." : {},
+    "WebP lossless" : {},
+    "WebP supports images up to %@ px on each side." : {},
+    "Width" : {},
+    "Width %@" : {},
+    "Without {name} or {index}, outputs from different images share a name and get numbered." : {},
+    "an unknown type" : {},
+    "crop" : {
+      "comment" : "Used in a short recipe summary, e.g. \"1200×800 crop\"."
+    },
+    "error %@" : {},
+    "libwebp %@ (bundled)" : {},
+    "permission denied" : {},
+    "stretch" : {
+      "comment" : "Used in a short recipe summary, e.g. \"1200×800 stretch\"."
+    },
+    "the disk is full" : {},
+    "the volume is read-only" : {}
+  },
+  "version" : "1.0"
+}

@@ -40,9 +40,9 @@ public enum PresetNameError: Error, Hashable, Sendable {
 
     public var message: String {
         switch self {
-        case .empty: "Enter a name."
-        case .tooLong(let limit): "Use \(limit) characters or fewer."
-        case .duplicate: "A preset with this name already exists."
+        case .empty: String(localized: "Enter a name.", bundle: .module)
+        case .tooLong(let limit): String(localized: "Use \(String(limit)) characters or fewer.", bundle: .module)
+        case .duplicate: String(localized: "A preset with this name already exists.", bundle: .module)
         }
     }
 }
@@ -105,7 +105,7 @@ public struct PresetLibrary: Codable, Hashable, Sendable {
     @discardableResult
     public mutating func duplicate(_ id: UUID, now: Date = Date()) throws(PresetError) -> ExportPreset {
         guard let original = preset(id) else { throw .notFound }
-        let copy = ExportPreset(name: uniqueName(base: "\(original.name) copy"), settings: original.settings, createdAt: now)
+        let copy = ExportPreset(name: uniqueName(base: String(localized: "\(original.name) copy", bundle: .module)), settings: original.settings, createdAt: now)
         if let index = presets.firstIndex(where: { $0.id == id }) {
             presets.insert(copy, at: index + 1)
         } else {
@@ -136,19 +136,19 @@ public struct PresetLibrary: Codable, Hashable, Sendable {
         PresetLibrary(presets: [
             ExportPreset(
                 id: UUID(uuidString: "6D2B7C4E-3F1A-4B8E-9C11-0A5E2F7B1D01")!,
-                name: "Web — WebP 1600px",
+                name: String(localized: "Web — WebP 1600px", bundle: .module),
                 settings: ExportSettings(format: .webp, quality: 80, resize: ResizeSettings(mode: .fit, maxWidth: 1600, maxHeight: nil)),
                 createdAt: now
             ),
             ExportPreset(
                 id: UUID(uuidString: "6D2B7C4E-3F1A-4B8E-9C11-0A5E2F7B1D02")!,
-                name: "Product Images — JPEG 1200px",
+                name: String(localized: "Product Images — JPEG 1200px", bundle: .module),
                 settings: ExportSettings(format: .jpeg, quality: 82, resize: ResizeSettings(mode: .fit, maxWidth: 1200, maxHeight: 1200)),
                 createdAt: now
             ),
             ExportPreset(
                 id: UUID(uuidString: "6D2B7C4E-3F1A-4B8E-9C11-0A5E2F7B1D03")!,
-                name: "Responsive — 480/960/1440px",
+                name: String(localized: "Responsive — 480/960/1440px", bundle: .module),
                 settings: ExportSettings(
                     format: .webp,
                     quality: 78,
@@ -184,10 +184,10 @@ public final class PresetStore: Sendable {
         case .loaded(let library):
             return Loaded(library: library, readOnly: false, notice: nil)
         case .loadedReadOnly(let library, let version):
-            return Loaded(library: library, readOnly: true, notice: "Presets were saved by a newer Pixtamer (format \(version)). Changes won’t be saved in this version.")
+            return Loaded(library: library, readOnly: true, notice: String(localized: "Presets were saved by a newer Pixtamer (format \(version)). Changes won’t be saved in this version.", bundle: .module))
         case .recoveredFromCorruption(let backup):
-            let note = backup.map { "The preset file was damaged and was moved aside as \($0). Starter presets were restored." }
-                ?? "The preset file was damaged. Starter presets were restored."
+            let note = backup.map { String(localized: "The preset file was damaged and was moved aside as \($0). Starter presets were restored.", bundle: .module) }
+                ?? String(localized: "The preset file was damaged. Starter presets were restored.", bundle: .module)
             let starters = PresetLibrary.starters()
             try? store.save(starters)
             return Loaded(library: starters, readOnly: false, notice: note)

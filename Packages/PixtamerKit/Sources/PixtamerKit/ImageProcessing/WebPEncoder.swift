@@ -25,7 +25,7 @@ public struct WebPEncoder: ImageEncoder {
         let width = image.width
         let height = image.height
         guard width > 0, height > 0, width <= Int(WEBP_MAX_DIMENSION), height <= Int(WEBP_MAX_DIMENSION) else {
-            throw ExportFailure(.dimensionsTooLarge, "WebP supports images up to \(WEBP_MAX_DIMENSION) px on each side.")
+            throw ExportFailure(.dimensionsTooLarge, String(localized: "WebP supports images up to \(String(WEBP_MAX_DIMENSION)) px on each side.", bundle: .module))
         }
         let hasAlpha = ![.none, .noneSkipFirst, .noneSkipLast].contains(image.alphaInfo)
         let stride = width * 4
@@ -44,11 +44,11 @@ public struct WebPEncoder: ImageEncoder {
             var buffer = vImage_Buffer(data: raw.baseAddress, height: vImagePixelCount(height), width: vImagePixelCount(width), rowBytes: stride)
             return vImageUnpremultiplyData_RGBA8888(&buffer, &buffer, vImage_Flags(kvImageNoFlags)) == kvImageNoError
         }
-        guard drawn else { throw ExportFailure(.encodeFailed, "Could not prepare pixels for WebP encoding.") }
+        guard drawn else { throw ExportFailure(.encodeFailed, String(localized: "Could not prepare pixels for WebP encoding.", bundle: .module)) }
 
         var config = WebPConfig()
         guard WebPConfigInitInternal(&config, WEBP_PRESET_DEFAULT, Float(options.quality), WEBP_ENCODER_ABI_VERSION) != 0 else {
-            throw ExportFailure(.encoderUnavailable, "The bundled WebP encoder failed to initialise.")
+            throw ExportFailure(.encoderUnavailable, String(localized: "The bundled WebP encoder failed to initialise.", bundle: .module))
         }
         config.lossless = options.lossless ? 1 : 0
         config.method = method
@@ -57,12 +57,12 @@ public struct WebPEncoder: ImageEncoder {
             config.quality = 75
         }
         guard WebPValidateConfig(&config) != 0 else {
-            throw ExportFailure(.encodeFailed, "Invalid WebP settings.")
+            throw ExportFailure(.encodeFailed, String(localized: "Invalid WebP settings.", bundle: .module))
         }
 
         var picture = WebPPicture()
         guard WebPPictureInitInternal(&picture, WEBP_ENCODER_ABI_VERSION) != 0 else {
-            throw ExportFailure(.encoderUnavailable, "The bundled WebP encoder failed to initialise.")
+            throw ExportFailure(.encoderUnavailable, String(localized: "The bundled WebP encoder failed to initialise.", bundle: .module))
         }
         defer { WebPPictureFree(&picture) }
         picture.width = Int32(width)
@@ -74,7 +74,7 @@ public struct WebPEncoder: ImageEncoder {
                 ? WebPPictureImportRGBA(&picture, buffer.baseAddress, Int32(stride))
                 : WebPPictureImportRGBX(&picture, buffer.baseAddress, Int32(stride))
         }
-        guard imported != 0 else { throw ExportFailure(.encodeFailed, "Not enough memory to encode this image as WebP.") }
+        guard imported != 0 else { throw ExportFailure(.encodeFailed, String(localized: "Not enough memory to encode this image as WebP.", bundle: .module)) }
 
         var writer = WebPMemoryWriter()
         WebPMemoryWriterInit(&writer)
@@ -85,7 +85,7 @@ public struct WebPEncoder: ImageEncoder {
             return WebPEncode(&config, &picture)
         }
         guard ok != 0, picture.error_code == VP8_ENC_OK, writer.size > 0, let memory = writer.mem else {
-            throw ExportFailure(.encodeFailed, "WebP encoding failed (libwebp error \(picture.error_code.rawValue)).")
+            throw ExportFailure(.encodeFailed, String(localized: "WebP encoding failed (libwebp error \(String(picture.error_code.rawValue))).", bundle: .module))
         }
         return Data(bytes: memory, count: writer.size)
     }

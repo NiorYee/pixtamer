@@ -8,6 +8,12 @@ struct ImagePreviewView: View {
         case original = "Original"
         case output = "Output"
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .original: String(localized: "Original")
+            case .output: String(localized: "Output")
+            }
+        }
     }
 
     enum Zoom { case fit, actual }
@@ -76,7 +82,7 @@ struct ImagePreviewView: View {
             }
             Spacer()
             Picker("Show", selection: $side) {
-                ForEach(Side.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(Side.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -202,7 +208,7 @@ struct ImagePreviewView: View {
                 output = .estimate(estimate)
                 await loadImages()
             case .success(nil):
-                estimateError = "These settings produce no output for this image (it is smaller than the requested size)."
+                estimateError = String(localized: "These settings produce no output for this image (it is smaller than the requested size).")
             case .failure(let failure):
                 estimateError = failure.message
             }
@@ -219,17 +225,17 @@ private struct PreviewInfoBar: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 24) {
-            InfoColumn(title: "Original", rows: [
-                ("Dimensions", item.input.pixelSize.description),
-                ("Size", Formatting.bytes(item.input.fileSize)),
-                ("Format", item.input.typeDisplayName),
+            InfoColumn(title: String(localized: "Original"), rows: [
+                (String(localized: "Dimensions"), item.input.pixelSize.description),
+                (String(localized: "Size"), Formatting.bytes(item.input.fileSize)),
+                (String(localized: "Format"), item.input.typeDisplayName),
             ])
             Divider().frame(height: 60)
             switch output {
             case .actual(let file):
-                InfoColumn(title: "Output — actual file", badge: "Saved", rows: rows(size: file.pixelSize, bytes: file.bytes, format: file.format) + [("File", file.url.lastPathComponent)])
+                InfoColumn(title: String(localized: "Output — actual file"), badge: String(localized: "Saved"), rows: rows(size: file.pixelSize, bytes: file.bytes, format: file.format) + [(String(localized: "File"), file.url.lastPathComponent)])
             case .estimate(let estimate):
-                InfoColumn(title: "Output — estimate", badge: "Not saved", rows: rows(size: estimate.pixelSize, bytes: estimate.bytes, format: estimate.format))
+                InfoColumn(title: String(localized: "Output — estimate"), badge: String(localized: "Not saved"), rows: rows(size: estimate.pixelSize, bytes: estimate.bytes, format: estimate.format))
             case nil:
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Output").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
@@ -250,9 +256,9 @@ private struct PreviewInfoBar: View {
     }
 
     private func rows(size: PixelSize, bytes: Int64, format: OutputFormat) -> [(String, String)] {
-        var rows = [("Dimensions", size.description), ("Size", Formatting.bytes(bytes)), ("Format", format.displayName)]
+        var rows = [(String(localized: "Dimensions"), size.description), (String(localized: "Size"), Formatting.bytes(bytes)), (String(localized: "Format"), format.displayName)]
         if let savings = Formatting.savings(Formatting.fraction(original: item.input.fileSize, output: bytes)) {
-            rows.append(("Change", savings))
+            rows.append((String(localized: "Change"), savings))
         }
         return rows
     }
@@ -272,7 +278,7 @@ private struct InfoColumn: View {
                         .font(.caption2.weight(.semibold))
                         .padding(.horizontal, 5)
                         .padding(.vertical, 1)
-                        .background(Capsule().fill(badge == "Saved" ? Color.green.opacity(0.2) : Color.orange.opacity(0.2)))
+                        .background(Capsule().fill(badge == String(localized: "Saved") ? Color.green.opacity(0.2) : Color.orange.opacity(0.2)))
                 }
             }
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 2) {

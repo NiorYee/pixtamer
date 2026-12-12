@@ -28,12 +28,12 @@ struct QueueItem: Identifiable, Hashable {
         let written = writtenFiles.count
         let failures = results.compactMap { if case .failed(let f) = $0.outcome { f } else { nil } }
         if let failure = failures.first {
-            return written > 0 ? .partial("\(failures.count) of \(results.count) failed: \(failure.message)") : .failed(failure.message)
+            return written > 0 ? .partial(String(localized: "\(failures.count) of \(results.count) failed: \(failure.message)")) : .failed(failure.message)
         }
         if results.allSatisfy({ $0.outcome == .cancelled }) { return .cancelled }
         if written == 0 {
             let reason = results.compactMap { if case .skipped(let r) = $0.outcome { r.message } else { nil } }.first
-            return .skipped(reason ?? "Nothing was exported.")
+            return .skipped(reason ?? String(localized: "Nothing was exported."))
         }
         return .done(written: written, total: results.count)
     }
@@ -52,15 +52,15 @@ enum QueueStatus: Hashable {
 
     var title: String {
         switch self {
-        case .ready: "Ready"
-        case .warning: "Check"
-        case .waiting: "Waiting"
-        case .processing: "Exporting"
-        case .done(let written, let total): written == total ? "Done" : "Done (\(written) of \(total))"
-        case .partial: "Partly failed"
-        case .failed: "Failed"
-        case .skipped: "Skipped"
-        case .cancelled: "Cancelled"
+        case .ready: String(localized: "Ready")
+        case .warning: String(localized: "Check")
+        case .waiting: String(localized: "Waiting")
+        case .processing: String(localized: "Exporting")
+        case .done(let written, let total): written == total ? String(localized: "Done") : String(localized: "Done (\(written) of \(total))")
+        case .partial: String(localized: "Partly failed")
+        case .failed: String(localized: "Failed")
+        case .skipped: String(localized: "Skipped")
+        case .cancelled: String(localized: "Cancelled")
         }
     }
 
@@ -107,7 +107,7 @@ extension QueueItem {
                 let change = Formatting.fraction(original: input.fileSize, output: bytes).map { " (\(Formatting.signedPercent($0)))" } ?? ""
                 return "\(format) · \(files[0].pixelSize) · \(Formatting.bytes(bytes))\(change)"
             }
-            return "\(format) · \(files.count) files · \(Formatting.bytes(bytes))"
+            return "\(format) · \(Formatting.files(files.count)) · \(Formatting.bytes(bytes))"
         }
         let decisions = ResizePlanner.variants(for: input.pixelSize, settings: settings.resize)
         let renders = decisions.compactMap { if case .render(let plan) = $0 { plan } else { nil } }
@@ -115,12 +115,12 @@ extension QueueItem {
         let format = settings.format.displayName
         switch renders.count {
         case 0:
-            return "Nothing to export (smaller than target)"
+            return String(localized: "Nothing to export (smaller than target)")
         case 1 where decisions.count == 1:
             return "\(format) · \(renders[0].outputSize)"
         default:
-            let sizes = Formatting.count(renders.count, "size")
-            return skipped > 0 ? "\(format) · \(sizes), \(skipped) skipped" : "\(format) · \(sizes)"
+            let sizes = Formatting.sizes(renders.count)
+            return skipped > 0 ? String(localized: "\(format) · \(sizes), \(skipped) skipped") : "\(format) · \(sizes)"
         }
     }
 }

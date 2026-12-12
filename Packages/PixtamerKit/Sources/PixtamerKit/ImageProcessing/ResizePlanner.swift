@@ -34,11 +34,11 @@ public enum SkipReason: Hashable, Sendable {
     public var message: String {
         switch self {
         case .wouldUpscale(let requested, let source):
-            "\(requested)w skipped: source is only \(source) px wide and upscaling is off."
+            String(localized: "\(String(requested))w skipped: source is only \(String(source)) px wide and upscaling is off.", bundle: .module)
         case .sourceSmallerThanTarget(let source, let target):
-            "Skipped: source \(source) is smaller than \(target) and upscaling is off."
+            String(localized: "Skipped: source \(source.description) is smaller than \(target.description) and upscaling is off.", bundle: .module)
         case .outputExists(let name):
-            "Skipped: \(name) already exists."
+            String(localized: "Skipped: \(name) already exists.", bundle: .module)
         }
     }
 }

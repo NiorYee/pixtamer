@@ -41,7 +41,7 @@ public struct ImageProcessor: Sendable {
             }
         }
         if sourceError == nil, needsSource, registry.encoder(for: settings.format) == nil {
-            sourceError = ExportFailure(.encoderUnavailable, "\(settings.format.displayName) encoding isn’t available in this build.")
+            sourceError = ExportFailure(.encoderUnavailable, String(localized: "\(settings.format.displayName) encoding isn’t available in this build.", bundle: .module))
         }
 
         let metadata = source.flatMap { MetadataExtractor.properties(from: $0, policy: settings.effectiveMetadata) }
@@ -77,7 +77,7 @@ public struct ImageProcessor: Sendable {
                         switch finalized {
                         case .written(let url, let bytes, let renamedFrom):
                             let file = WrittenFile(url: url, bytes: bytes, pixelSize: plan.outputSize, format: settings.format)
-                            let extra = renamedFrom.map { ["\($0) appeared while exporting, so a number was added."] } ?? []
+                            let extra = renamedFrom.map { [String(localized: "\($0) appeared while exporting, so a number was added.", bundle: .module)] } ?? []
                             return result(variant, .written(file), extra: extra)
                         case .skippedExisting(let name):
                             return result(variant, .skipped(.outputExists(fileName: name)))
@@ -96,7 +96,7 @@ public struct ImageProcessor: Sendable {
         let decisions = ResizePlanner.variants(for: input.pixelSize, settings: settings.resize)
         guard let plan = decisions.lazy.compactMap({ if case .render(let p) = $0 { p } else { nil } }).last else { return nil }
         guard let encoder = registry.encoder(for: settings.format) else {
-            throw ExportFailure(.encoderUnavailable, "\(settings.format.displayName) encoding isn’t available in this build.")
+            throw ExportFailure(.encoderUnavailable, String(localized: "\(settings.format.displayName) encoding isn’t available in this build.", bundle: .module))
         }
         let source = try Self.openSource(input).get()
         let metadata = MetadataExtractor.properties(from: source, policy: settings.effectiveMetadata)
@@ -111,15 +111,15 @@ public struct ImageProcessor: Sendable {
 
     static func openSource(_ input: ImageInput) -> Result<CGImageSource, ExportFailure> {
         guard FileManager.default.fileExists(atPath: input.url.path) else {
-            return .failure(ExportFailure(.sourceMissing, "\(input.fileName) was moved or deleted after it was added."))
+            return .failure(ExportFailure(.sourceMissing, String(localized: "\(input.fileName) was moved or deleted after it was added.", bundle: .module)))
         }
         guard let source = CGImageSourceCreateWithURL(input.url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
               CGImageSourceGetCount(source) > 0,
               let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] else {
-            return .failure(ExportFailure(.sourceUnreadable, "\(input.fileName) could not be read. It may be damaged or no longer accessible."))
+            return .failure(ExportFailure(.sourceUnreadable, String(localized: "\(input.fileName) could not be read. It may be damaged or no longer accessible.", bundle: .module)))
         }
         if ImageInspector.orientedSize(properties) != input.pixelSize {
-            return .failure(ExportFailure(.sourceUnreadable, "\(input.fileName) changed after it was added. Remove it and add it again."))
+            return .failure(ExportFailure(.sourceUnreadable, String(localized: "\(input.fileName) changed after it was added. Remove it and add it again.", bundle: .module)))
         }
         return .success(source)
     }

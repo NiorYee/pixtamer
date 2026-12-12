@@ -10,10 +10,10 @@ enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .batch: "Batch"
-        case .presets: "Presets"
-        case .recents: "Recent Exports"
-        case .settings: "Settings"
+        case .batch: String(localized: "Batch")
+        case .presets: String(localized: "Presets")
+        case .recents: String(localized: "Recent Exports")
+        case .settings: String(localized: "Settings")
         }
     }
 
@@ -100,7 +100,7 @@ final class AppModel {
             loadedPreferences = AppPreferences()
         case .recoveredFromCorruption:
             loadedPreferences = AppPreferences()
-            startupNotices.append("Settings were damaged and have been reset to defaults.")
+            startupNotices.append(String(localized: "Settings were damaged and have been reset to defaults."))
         }
         preferences = loadedPreferences
         switch recentsStore.load() {
@@ -110,7 +110,7 @@ final class AppModel {
         settings = loadedPreferences.defaultExportSettings
 
         if !startupNotices.isEmpty {
-            notice = AppNotice(title: "Pixtamer restored its data", message: startupNotices.joined(separator: "\n\n"))
+            notice = AppNotice(title: String(localized: "Pixtamer restored its data"), message: startupNotices.joined(separator: "\n\n"))
         }
         restoreRememberedDestination()
         Task { await loadCapabilities() }
@@ -150,10 +150,10 @@ final class AppModel {
     /// Reasons export can't start, in priority order. Empty when ready.
     var exportBlockers: [String] {
         var reasons: [String] = []
-        if batch.isEmpty { reasons.append("Add images to export.") }
-        if capabilities == nil { reasons.append("Checking available formats…") }
+        if batch.isEmpty { reasons.append(String(localized: "Add images to export.")) }
+        if capabilities == nil { reasons.append(String(localized: "Checking available formats…")) }
         if let error = validationIssues.first(where: { $0.severity == .error }) { reasons.append(error.message) }
-        if exportSession?.isRunning == true { reasons.append("An export is already running.") }
+        if exportSession?.isRunning == true { reasons.append(String(localized: "An export is already running.")) }
         return reasons
     }
 
@@ -198,7 +198,7 @@ final class AppModel {
     }
 
     var diagnosticsReport: String {
-        guard let capabilities else { return "Format detection has not finished yet." }
+        guard let capabilities else { return String(localized: "Format detection has not finished yet.") }
         return Diagnostics.report(
             appVersion: appVersion,
             build: appBuild,

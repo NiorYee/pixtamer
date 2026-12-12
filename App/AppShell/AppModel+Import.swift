@@ -38,10 +38,10 @@ extension AppModel {
             return
         }
         var parts: [String] = []
-        if !report.added.isEmpty { parts.append("Added \(Formatting.count(report.added.count, "image")).") }
-        if report.duplicateCount > 0 { parts.append("\(Formatting.count(report.duplicateCount, "file")) already in the queue.") }
-        if report.ignoredNonImageCount > 0 { parts.append("Ignored \(Formatting.count(report.ignoredNonImageCount, "non-image file")).") }
-        if report.added.isEmpty && parts.isEmpty { parts.append("No images were found.") }
+        if !report.added.isEmpty { parts.append(String(localized: "Added \(Formatting.images(report.added.count)).")) }
+        if report.duplicateCount > 0 { parts.append(String(localized: "\(Formatting.files(report.duplicateCount)) already in the queue.")) }
+        if report.ignoredNonImageCount > 0 { parts.append(String(localized: "Ignored \(Formatting.nonImageFiles(report.ignoredNonImageCount)).")) }
+        if report.added.isEmpty && parts.isEmpty { parts.append(String(localized: "No images were found.")) }
         importBanner = parts.joined(separator: " ")
         let banner = importBanner
         Task {

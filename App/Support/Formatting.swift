@@ -10,8 +10,8 @@ enum Formatting {
     static func savings(_ fraction: Double?) -> String? {
         guard let fraction else { return nil }
         let percent = Int((abs(fraction) * 100).rounded())
-        if percent == 0 { return "Same size" }
-        return fraction > 0 ? "\(percent)% smaller" : "\(percent)% larger"
+        if percent == 0 { return String(localized: "Same size") }
+        return fraction > 0 ? String(localized: "\(String(percent))% smaller") : String(localized: "\(String(percent))% larger")
     }
 
     /// Compact signed form for table cells: "−68%" / "+12%".
@@ -33,7 +33,12 @@ enum Formatting {
         return formatter.string(from: max(seconds, seconds < 1 ? 0 : 1)) ?? "\(Int(seconds))s"
     }
 
-    static func count(_ n: Int, _ singular: String, _ plural: String? = nil) -> String {
-        "\(n) \(n == 1 ? singular : (plural ?? singular + "s"))"
-    }
+    // Counted nouns. Plural forms live in Localizable.xcstrings.
+    static func images(_ n: Int) -> String { String(localized: "\(n) images") }
+    static func exportedImages(_ n: Int) -> String { String(localized: "\(n) exported images") }
+    static func files(_ n: Int) -> String { String(localized: "\(n) files") }
+    static func existingFiles(_ n: Int) -> String { String(localized: "\(n) existing files") }
+    static func nonImageFiles(_ n: Int) -> String { String(localized: "\(n) non-image files") }
+    static func outputs(_ n: Int) -> String { String(localized: "\(n) outputs") }
+    static func sizes(_ n: Int) -> String { String(localized: "\(n) sizes") }
 }

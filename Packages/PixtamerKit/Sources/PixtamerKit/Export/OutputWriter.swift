@@ -31,7 +31,7 @@ public enum OutputWriter {
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         } catch {
-            throw ExportFailure(.destinationUnavailable, "Couldn’t create the folder “\(directory.lastPathComponent)”. Check that the destination is writable.")
+            throw ExportFailure(.destinationUnavailable, String(localized: "Couldn’t create the folder “\(directory.lastPathComponent)”. Check that the destination is writable.", bundle: .module))
         }
 
         let temp = temporaryURL(for: final)
@@ -39,7 +39,7 @@ public enum OutputWriter {
         do {
             try data.write(to: temp, options: [.withoutOverwriting])
         } catch {
-            throw ExportFailure(.writeFailed, "Couldn’t write \(final.lastPathComponent): \(Self.describe(error)).")
+            throw ExportFailure(.writeFailed, String(localized: "Couldn’t write \(final.lastPathComponent): \(Self.describe(error)).", bundle: .module))
         }
 
         try verify(fileURL: temp, displayName: final.lastPathComponent, expectedFormat: expectedFormat, expectedSize: expectedSize)
@@ -52,40 +52,40 @@ public enum OutputWriter {
     static func verify(fileURL: URL, displayName: String, expectedFormat: OutputFormat, expectedSize: PixelSize) throws(ExportFailure) {
         guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
               CGImageSourceGetCount(source) > 0 else {
-            throw ExportFailure(.verificationFailed, "\(displayName) could not be re-opened after writing.")
+            throw ExportFailure(.verificationFailed, String(localized: "\(displayName) could not be re-opened after writing.", bundle: .module))
         }
         let type = CGImageSourceGetType(source) as String?
         guard type == expectedFormat.typeIdentifier else {
-            throw ExportFailure(.verificationFailed, "\(displayName) was written as \(type ?? "an unknown type") instead of \(expectedFormat.displayName).")
+            throw ExportFailure(.verificationFailed, String(localized: "\(displayName) was written as \(type ?? String(localized: "an unknown type", bundle: .module)) instead of \(expectedFormat.displayName).", bundle: .module))
         }
         let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
         let width = properties?[kCGImagePropertyPixelWidth] as? Int
         let height = properties?[kCGImagePropertyPixelHeight] as? Int
         guard width == expectedSize.width, height == expectedSize.height else {
-            throw ExportFailure(.verificationFailed, "\(displayName) has unexpected dimensions \(width ?? 0)×\(height ?? 0); expected \(expectedSize).")
+            throw ExportFailure(.verificationFailed, String(localized: "\(displayName) has unexpected dimensions \(String(width ?? 0))×\(String(height ?? 0)); expected \(expectedSize.description).", bundle: .module))
         }
         let probe = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 32] as CFDictionary
         guard CGImageSourceCreateThumbnailAtIndex(source, 0, probe) != nil else {
-            throw ExportFailure(.verificationFailed, "\(displayName) was written but could not be decoded.")
+            throw ExportFailure(.verificationFailed, String(localized: "\(displayName) was written but could not be decoded.", bundle: .module))
         }
     }
 
     static func finalize(temp: URL, final: URL, policy: CollisionPolicy, protectedPathKeys: Set<String>) throws(ExportFailure) -> Finalized {
         if protectedPathKeys.contains(PathKey.make(final)) {
             // Planning already avoids this; refusing here is the last line of defence.
-            throw ExportFailure(.protectedSource, "Refused to replace the source image \(final.lastPathComponent).")
+            throw ExportFailure(.protectedSource, String(localized: "Refused to replace the source image \(final.lastPathComponent).", bundle: .module))
         }
         switch policy {
         case .replace:
             if rename(temp.path, final.path) != 0 {
-                throw ExportFailure(.writeFailed, "Couldn’t save \(final.lastPathComponent): \(String(cString: strerror(errno))).")
+                throw ExportFailure(.writeFailed, String(localized: "Couldn’t save \(final.lastPathComponent): \(String(cString: strerror(errno))).", bundle: .module))
             }
             return .written(url: final, bytes: fileSize(final), renamedFrom: nil)
         case .skip:
             switch exclusiveRename(temp, final) {
             case .success: return .written(url: final, bytes: fileSize(final), renamedFrom: nil)
             case .exists: return .skippedExisting(fileName: final.lastPathComponent)
-            case .failure(let code): throw ExportFailure(.writeFailed, "Couldn’t save \(final.lastPathComponent): \(String(cString: strerror(code))).")
+            case .failure(let code): throw ExportFailure(.writeFailed, String(localized: "Couldn’t save \(final.lastPathComponent): \(String(cString: strerror(code))).", bundle: .module))
             }
         case .rename:
             var candidate = final
@@ -100,10 +100,10 @@ public enum OutputWriter {
                         url != candidate && !FileManager.default.fileExists(atPath: url.path) && !protectedPathKeys.contains(PathKey.make(url))
                     }
                 case .failure(let code):
-                    throw ExportFailure(.writeFailed, "Couldn’t save \(final.lastPathComponent): \(String(cString: strerror(code))).")
+                    throw ExportFailure(.writeFailed, String(localized: "Couldn’t save \(final.lastPathComponent): \(String(cString: strerror(code))).", bundle: .module))
                 }
             }
-            throw ExportFailure(.writeFailed, "Couldn’t find a free name for \(final.lastPathComponent).")
+            throw ExportFailure(.writeFailed, String(localized: "Couldn’t find a free name for \(final.lastPathComponent).", bundle: .module))
         }
     }
 
@@ -126,15 +126,15 @@ public enum OutputWriter {
         let ns = error as NSError
         if ns.domain == NSCocoaErrorDomain {
             switch ns.code {
-            case NSFileWriteOutOfSpaceError: return "the disk is full"
-            case NSFileWriteNoPermissionError: return "permission denied"
-            case NSFileWriteVolumeReadOnlyError: return "the volume is read-only"
+            case NSFileWriteOutOfSpaceError: return String(localized: "the disk is full", bundle: .module)
+            case NSFileWriteNoPermissionError: return String(localized: "permission denied", bundle: .module)
+            case NSFileWriteVolumeReadOnlyError: return String(localized: "the volume is read-only", bundle: .module)
             default: break
             }
         }
         if let posix = (ns.userInfo[NSUnderlyingErrorKey] as? NSError), posix.domain == NSPOSIXErrorDomain {
             return String(cString: strerror(Int32(posix.code)))
         }
-        return "error \(ns.code)"
+        return String(localized: "error \(String(ns.code))", bundle: .module)
     }
 }

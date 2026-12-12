@@ -7,27 +7,27 @@ struct HelpAboutView: View {
     @State private var copied = false
 
     private static let shortcuts: [(String, String)] = [
-        ("⌘O", "Add images"),
-        ("⇧⌘O", "Add folder"),
-        ("⌘E", "Start export"),
-        ("⌘Y or Space", "Preview selected image"),
-        ("← →", "Previous / next image in preview"),
-        ("Delete or ⌘⌫", "Remove selected images from the queue"),
-        ("⇧⌘⌫", "Clear queue"),
-        ("⇧⌘D", "Choose export folder"),
-        ("⌥⌘I", "Show or hide export settings"),
-        ("⌘1 – ⌘4", "Batch, Presets, Recent Exports, Settings"),
-        ("⌘,", "Settings window"),
+        ("⌘O", String(localized: "Add images")),
+        ("⇧⌘O", String(localized: "Add folder")),
+        ("⌘E", String(localized: "Start export")),
+        (String(localized: "⌘Y or Space"), String(localized: "Preview selected image")),
+        ("← →", String(localized: "Previous / next image in preview")),
+        (String(localized: "Delete or ⌘⌫"), String(localized: "Remove selected images from the queue")),
+        ("⇧⌘⌫", String(localized: "Clear queue")),
+        ("⇧⌘D", String(localized: "Choose export folder")),
+        ("⌥⌘I", String(localized: "Show or hide export settings")),
+        ("⌘1 – ⌘4", String(localized: "Batch, Presets, Recent Exports, Settings")),
+        ("⌘,", String(localized: "Settings window")),
     ]
 
     private static let limitations = [
-        "WebP export removes all metadata and converts colours to sRGB (the bundled encoder cannot embed profiles).",
-        "AVIF export appears only when this Mac’s system encoder passes a test at launch.",
-        "Animated GIFs: only the first frame is exported. RAW, PSD, PDF and HDR workflows are not supported.",
-        "16-bit and HDR images are exported as 8-bit.",
-        "PNG output is lossless; it does not reduce colours, so photos saved as PNG are often larger.",
-        "Truncated JPEG/PNG files can still decode with grey areas. Pixtamer warns when a file looks incomplete.",
-        "Pause is not available; Cancel finishes or discards in-progress files safely.",
+        String(localized: "WebP export removes all metadata and converts colours to sRGB (the bundled encoder cannot embed profiles)."),
+        String(localized: "AVIF export appears only when this Mac’s system encoder passes a test at launch."),
+        String(localized: "Animated GIFs: only the first frame is exported. RAW, PSD, PDF and HDR workflows are not supported."),
+        String(localized: "16-bit and HDR images are exported as 8-bit."),
+        String(localized: "PNG output is lossless; it does not reduce colours, so photos saved as PNG are often larger."),
+        String(localized: "Truncated JPEG/PNG files can still decode with grey areas. Pixtamer warns when a file looks incomplete."),
+        String(localized: "Pause is not available; Cancel finishes or discards in-progress files safely."),
     ]
 
     var body: some View {
@@ -50,21 +50,21 @@ struct HelpAboutView: View {
                     }
                 }
 
-                HelpSection(title: "Privacy") {
+                HelpSection(title: String(localized: "Privacy")) {
                     Text("Images are processed on this Mac. Pixtamer has no account, no analytics and no network access (the app is sandboxed without the network entitlement; links open in your browser). It can only read files you add and write to the folder you choose. Originals are never modified.")
                         .fixedSize(horizontal: false, vertical: true)
                     Link("Privacy Policy", destination: AppLinks.privacyPolicy)
                 }
 
                 #if !APP_STORE
-                HelpSection(title: "More from the Maker") {
+                HelpSection(title: String(localized: "More from the Maker")) {
                     Text("Pixtamer is free and open source. For video, audio, PDFs and on-device AI as well as images, try MightyBench: 49 private tools in one Mac app.")
                         .fixedSize(horizontal: false, vertical: true)
                     Link("mightybench.com", destination: URL(string: "https://mightybench.com/?ref=pixtamer")!)
                 }
                 #endif
 
-                HelpSection(title: "Formats on This Mac") {
+                HelpSection(title: String(localized: "Formats on This Mac")) {
                     if let capabilities = model.capabilities {
                         Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 6) {
                             ForEach(capabilities.probes, id: \.format) { probe in
@@ -74,11 +74,11 @@ struct HelpAboutView: View {
                                         .accessibilityLabel(probe.available ? "Available" : "Unavailable")
                                     Text(probe.format.displayName).fontWeight(.medium)
                                     Text(probe.encoderName).foregroundStyle(.secondary)
-                                    Text(probe.available ? "Export available" : probe.detail).font(.caption).foregroundStyle(.secondary)
+                                    Text(probe.available ? String(localized: "Export available") : probe.detail).font(.caption).foregroundStyle(.secondary)
                                 }
                             }
                         }
-                        Text("Input: " + capabilities.readableTypeIdentifiers.compactMap { FormatCapabilities.supportedInputTypes[$0] }.sorted().joined(separator: ", "))
+                        Text("Input: \(capabilities.readableTypeIdentifiers.compactMap { FormatCapabilities.supportedInputTypes[$0] }.sorted().joined(separator: ", "))")
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     } else {
@@ -86,7 +86,7 @@ struct HelpAboutView: View {
                     }
                 }
 
-                HelpSection(title: "Keyboard Shortcuts") {
+                HelpSection(title: String(localized: "Keyboard Shortcuts")) {
                     Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 4) {
                         ForEach(Self.shortcuts, id: \.0) { shortcut in
                             GridRow {
@@ -97,7 +97,7 @@ struct HelpAboutView: View {
                     }
                 }
 
-                HelpSection(title: "Known Limitations") {
+                HelpSection(title: String(localized: "Known Limitations")) {
                     VStack(alignment: .leading, spacing: 4) {
                         ForEach(Self.limitations, id: \.self) { item in
                             Label(item, systemImage: "minus").labelStyle(BulletLabelStyle())
@@ -105,7 +105,7 @@ struct HelpAboutView: View {
                     }
                 }
 
-                HelpSection(title: "Diagnostics") {
+                HelpSection(title: String(localized: "Diagnostics")) {
                     Text("Copy this into a bug report. It lists versions, format support and error codes. It contains no images and no full file paths.")
                         .font(.callout).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

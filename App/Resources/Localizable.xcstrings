@@ -1,0 +1,676 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    " (cancelled)" : {},
+    " · Last used %@" : {},
+    "%@ (edited)" : {},
+    "%@ already in the queue." : {},
+    "%@ couldn’t be added" : {},
+    "%@ export always removes metadata in this version. Colours are converted to sRGB." : {},
+    "%@ export isn’t available on this Mac." : {},
+    "%@ ignored." : {},
+    "%@ in pixels" : {},
+    "%@ isn’t available" : {},
+    "%@ saved. Originals of %@ compared with every file written." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ saved. Originals of %2$@ compared with every file written."
+          }
+        }
+      }
+    },
+    "%@ will be skipped because the source is too small." : {},
+    "%@ · %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@ · %@, %lld skipped" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@, %3$lld skipped"
+          }
+        }
+      }
+    },
+    "%@ — %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ — %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@ → %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@%% larger" : {},
+    "%@%% smaller" : {},
+    "%@, web-safe" : {},
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld by %lld pixels" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld by %2$lld pixels"
+          }
+        }
+      }
+    },
+    "%lld existing files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld existing file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld existing files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld exported" : {},
+    "%lld exported images" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld exported image"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld exported images"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld failed" : {},
+    "%lld files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld images" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld image"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld images"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld non-image files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld non-image file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld non-image files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld failed: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld failed: %3$@"
+          }
+        }
+      }
+    },
+    "%lld of %lld files" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld files"
+          }
+        }
+      }
+    },
+    "%lld outputs" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld output"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld outputs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld px" : {},
+    "%lld sizes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld size"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sizes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    ", %lld failed" : {},
+    "-web" : {
+      "shouldTranslate" : false
+    },
+    "100%" : {
+      "shouldTranslate" : false
+    },
+    "16-bit and HDR images are exported as 8-bit." : {},
+    "AVIF export appears only when this Mac’s system encoder passes a test at launch." : {},
+    "Actual output from the last export" : {},
+    "Add" : {},
+    "Add Folder" : {},
+    "Add Folder…" : {},
+    "Add Images" : {},
+    "Add Images…" : {},
+    "Add every image in a folder (⇧⌘O)" : {},
+    "Add folder" : {},
+    "Add image files (⌘O)" : {},
+    "Add images" : {},
+    "Add images to export." : {},
+    "Add images to preview file names." : {},
+    "Add width" : {},
+    "Added %@." : {},
+    "Added %@. %@ couldn’t be added." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Added %1$@. %2$@ couldn’t be added."
+          }
+        }
+      }
+    },
+    "Allowed" : {},
+    "An export is already running." : {},
+    "Animated GIFs: only the first frame is exported. RAW, PSD, PDF and HDR workflows are not supported." : {},
+    "Appearance" : {},
+    "Applied" : {},
+    "Apply Defaults to Batch" : {},
+    "Apply preset. Current: %@" : {},
+    "Apply to Batch" : {},
+    "Available" : {},
+    "Batch" : {},
+    "Batch image optimisation for the web." : {},
+    "Batch, Presets, Recent Exports, Settings" : {},
+    "Cancel" : {},
+    "Cancelled" : {},
+    "Cancelling…" : {},
+    "Change" : {},
+    "Check" : {
+      "comment" : "Queue status: the image has a warning and should be checked. Not a verb command."
+    },
+    "Checking available formats…" : {},
+    "Choose" : {},
+    "Choose Export Folder" : {},
+    "Choose Export Folder…" : {},
+    "Choose export folder" : {},
+    "Choose where exported files are saved" : {},
+    "Choose…" : {},
+    "Clear History" : {},
+    "Clear History…" : {},
+    "Clear Queue" : {},
+    "Clear export history?" : {},
+    "Clear queue" : {},
+    "Common" : {},
+    "Convert, compress, resize and rename hundreds of images in one batch." : {},
+    "Copied" : {},
+    "Copy Diagnostics" : {},
+    "Copy List" : {},
+    "Copy this into a bug report. It lists versions, format support and error codes. It contains no images and no full file paths." : {},
+    "Custom settings" : {},
+    "Date" : {},
+    "Default export settings, export folder behaviour, import and appearance options are reset. Presets, the current batch and exported files are not affected." : {},
+    "Defaults for New Batches" : {},
+    "Delete Preset" : {},
+    "Delete or ⌘⌫" : {},
+    "Delete preset" : {},
+    "Delete “%@”?" : {},
+    "Delete…" : {},
+    "Destination" : {},
+    "Details (%lld files)" : {},
+    "Diagnostics" : {},
+    "Dimensions" : {},
+    "Dismiss" : {},
+    "Do not upscale" : {},
+    "Done" : {
+      "comment" : "Button that closes a sheet, and queue status for a finished image."
+    },
+    "Done (%lld of %lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Done (%1$lld of %2$lld)"
+          }
+        }
+      }
+    },
+    "Drop images or folders here" : {},
+    "Drop zone. Drop images or folders, or use the Add buttons." : {},
+    "Duplicate" : {},
+    "Each image is exported once per width. Heights follow the aspect ratio." : {},
+    "Error" : {},
+    "Estimate Output" : {},
+    "Estimate with Current Settings" : {},
+    "Export %@ (⌘E)" : {},
+    "Export Folder" : {},
+    "Export available" : {},
+    "Export cancelled" : {},
+    "Export complete" : {},
+    "Export failed" : {},
+    "Export progress" : {},
+    "Export this image, or estimate the result with the current settings. Nothing is saved by estimating." : {},
+    "Exported" : {},
+    "Exported files are not affected." : {},
+    "Exported images are saved here. Originals are never changed." : {},
+    "Exported with problems" : {},
+    "Exporting" : {},
+    "Exporting…" : {},
+    "Failed" : {},
+    "File" : {},
+    "File Names" : {},
+    "File names" : {},
+    "Files" : {},
+    "Files in “%@” have the same names as new outputs. Source images are never replaced." : {},
+    "Files that are already finished are kept. The image being written now is discarded, so no incomplete files are left behind." : {},
+    "Fills the size and crops the overflow from the centre." : {},
+    "Finished exports appear here with their totals." : {},
+    "Finished in %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Finished in %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Finishing the files already being written. Nothing incomplete is kept." : {},
+    "Fit" : {
+      "comment" : "Zoom option: fit the image to the window."
+    },
+    "Fit the window, or show actual pixels (large images are limited to %lld px)" : {},
+    "Folder" : {},
+    "Format" : {},
+    "Format detection has not finished yet." : {},
+    "Formats on This Mac" : {},
+    "From %@" : {},
+    "Height" : {},
+    "Hide Export Settings" : {},
+    "Higher keeps more detail. The size saved depends on each image." : {},
+    "If a file exists" : {},
+    "Ignored %@." : {},
+    "Image queue" : {},
+    "Images are processed on this Mac. Pixtamer has no account, no analytics and no network access (the app is sandboxed without the network entitlement; links open in your browser). It can only read files you add and write to the folder you choose. Originals are never modified." : {},
+    "Images in the chosen folders are added. Other files are ignored." : {},
+    "Importing" : {},
+    "Include images in subfolders" : {},
+    "Input: %@" : {},
+    "Insert a token" : {},
+    "Insert token" : {},
+    "Keep Both" : {},
+    "Keep Exporting" : {},
+    "Keyboard Shortcuts" : {},
+    "Known Limitations" : {},
+    "Loaded when Pixtamer opens and by “Reset to Default Settings”. Changing them does not alter the current batch." : {},
+    "Lossless" : {},
+    "Lossless: every pixel is kept. Quality doesn’t apply." : {},
+    "Lowercase letters, numbers and hyphens only, e.g. “Product Photo.JPG” → “product-photo.webp”." : {},
+    "Max height" : {},
+    "Max width" : {},
+    "Metadata" : {},
+    "More from the Maker" : {},
+    "Name" : {},
+    "New Preset" : {},
+    "New Preset from Current Settings" : {},
+    "New preset" : {},
+    "New preset from the current batch settings" : {},
+    "Next image" : {},
+    "Next image (→)" : {},
+    "No Exports Yet" : {},
+    "No Presets" : {},
+    "No images were found." : {},
+    "No limit" : {},
+    "No output yet" : {},
+    "No presets yet" : {},
+    "Not chosen" : {},
+    "Not exported yet" : {},
+    "Not processed" : {},
+    "Not processed because the export was cancelled." : {},
+    "Not saved" : {},
+    "Nothing to export" : {},
+    "Nothing to export (smaller than target)" : {},
+    "Nothing was exported" : {},
+    "Nothing was exported." : {},
+    "OK" : {},
+    "Off" : {},
+    "One source, every width you need, named consistently." : {},
+    "Only this list is cleared. Exported files are not affected." : {},
+    "Original" : {
+      "comment" : "The source image, as opposed to the exported result."
+    },
+    "Original image" : {},
+    "Original name" : {},
+    "Originals are never changed. Nothing is uploaded." : {},
+    "Output" : {
+      "comment" : "The exported result, as opposed to the original image."
+    },
+    "Output image" : {},
+    "Output — actual file" : {},
+    "Output — estimate" : {},
+    "Outputs are %@ larger than the originals. This is common for PNG photos or upscaled images." : {},
+    "PNG output is lossless; it does not reduce colours, so photos saved as PNG are often larger." : {},
+    "Partly failed" : {},
+    "Pause is not available; Cancel finishes or discards in-progress files safely." : {},
+    "Pixel dimensions stay the same." : {},
+    "Pixtamer" : {
+      "shouldTranslate" : false
+    },
+    "Pixtamer Help" : {},
+    "Pixtamer Support" : {},
+    "Pixtamer is free and open source. For video, audio, PDFs and on-device AI as well as images, try MightyBench: 49 private tools in one Mac app." : {},
+    "Pixtamer keeps access to the last folder you chose so it is ready after relaunch. No other folders are accessible." : {},
+    "Pixtamer restored its data" : {},
+    "Planned output with the current settings" : {},
+    "Preserve aspect ratio" : {},
+    "Preset" : {},
+    "Preset name" : {},
+    "Presets" : {},
+    "Presets couldn’t be saved" : {},
+    "Presets store format, quality, size, naming, subfolder, metadata and collision settings." : {},
+    "Presets were saved by a newer version of Pixtamer. Changes won’t be saved." : {},
+    "Preview" : {},
+    "Preview Selected Image" : {},
+    "Preview selected image" : {},
+    "Preview…" : {},
+    "Previous / next image in preview" : {},
+    "Previous image" : {},
+    "Previous image (←)" : {},
+    "Privacy" : {},
+    "Privacy Policy" : {},
+    "Quality" : {},
+    "Reading images…" : {},
+    "Ready" : {},
+    "Recent Exports" : {},
+    "Recipe" : {},
+    "Remembered folder" : {},
+    "Remove Selected" : {},
+    "Remove all images from the queue (⇧⌘⌫). Files on disk are not touched." : {},
+    "Remove from Queue" : {},
+    "Remove selected images from the queue" : {},
+    "Remove selected images from the queue (⌘⌫). Files on disk are not touched." : {},
+    "Remove width %lld" : {},
+    "Rename" : {},
+    "Rename Preset" : {},
+    "Rename…" : {},
+    "Replace" : {},
+    "Replace %@?" : {},
+    "Replace the recipe in “%@”?" : {},
+    "Replace this preset’s recipe with the settings currently in the batch inspector" : {},
+    "Reset Settings" : {},
+    "Reset Settings to Defaults" : {},
+    "Reset all settings to defaults?" : {},
+    "Reset to Default Settings" : {},
+    "Reset to Defaults…" : {},
+    "Resize" : {},
+    "Responsive sizes" : {},
+    "Retry Failed (%lld)" : {},
+    "Retrying failed files…" : {},
+    "Reusable presets" : {},
+    "Runs only the files that failed, with the same settings and file names." : {},
+    "Safe and local" : {},
+    "Same size" : {},
+    "Save" : {},
+    "Save a recipe once and apply it to the next batch." : {},
+    "Save as Preset" : {},
+    "Save the current batch settings as a preset" : {},
+    "Save the current export settings to reuse them later." : {},
+    "Save these settings as a new preset" : {},
+    "Saved" : {},
+    "Saved to" : {},
+    "Save…" : {},
+    "Scales down to fit. Aspect ratio is always kept. Leave a field empty for no limit." : {},
+    "Select a Preset" : {},
+    "Selected Image" : {},
+    "Set as Default" : {},
+    "Settings" : {},
+    "Settings are stored on this Mac only. Pixtamer has no account, analytics or network access." : {},
+    "Settings couldn’t be saved" : {},
+    "Settings were damaged and have been reset to defaults." : {},
+    "Settings window" : {},
+    "Show" : {},
+    "Show %@ in Finder" : {},
+    "Show Export Settings" : {},
+    "Show Exported Files in Finder" : {},
+    "Show in Finder" : {},
+    "Show or hide export settings" : {},
+    "Size" : {},
+    "Skipped" : {},
+    "Source Code (MIT)" : {},
+    "Start Another Batch" : {},
+    "Start Export" : {},
+    "Start export" : {},
+    "Status" : {},
+    "Stop and Quit" : {},
+    "Stop the export and quit?" : {},
+    "Stretches each image to exactly this size." : {},
+    "Subfolder" : {},
+    "Subfolder name" : {},
+    "Suffix" : {},
+    "Suffix “%@”" : {},
+    "Support" : {},
+    "Template" : {},
+    "The files below were skipped. Nothing on disk was changed." : {},
+    "The preset will use the settings currently in the batch inspector: %@." : {},
+    "The width is added to each name, e.g. -960w." : {},
+    "These settings produce no output for this image (it is smaller than the requested size)." : {},
+    "Third-Party Notices" : {},
+    "Transparency" : {},
+    "Truncated JPEG/PNG files can still decode with grey areas. Pixtamer warns when a file looks incomplete." : {},
+    "Unavailable" : {},
+    "Update Preset" : {},
+    "Update from Current Settings…" : {},
+    "Updated %@" : {},
+    "Upscaling" : {},
+    "Use Current Batch Settings" : {},
+    "Use this recipe for new batches when Pixtamer opens" : {},
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Waiting" : {},
+    "Warning" : {},
+    "Web-safe names" : {},
+    "WebP export removes all metadata and converts colours to sRGB (the bundled encoder cannot embed profiles)." : {},
+    "When exporting" : {},
+    "When on, outputs are never larger than the source. Sizes that would need upscaling are skipped and reported." : {},
+    "Width" : {},
+    "Width to add, in pixels" : {},
+    "With the current settings every output would be skipped (for example, all images are smaller than the requested sizes and upscaling is off)." : {},
+    "Working…" : {},
+    "Your changes are kept until you quit. (%@)" : {},
+    "Your images are processed on this Mac. No account, no upload." : {},
+    "You’re asked for a folder on the first export after launch. Pixtamer keeps no access to folders after you quit." : {},
+    "Zoom" : {},
+    "e.g. 1280" : {},
+    "mightybench.com" : {
+      "shouldTranslate" : false
+    },
+    "px" : {
+      "shouldTranslate" : false
+    },
+    "the export folder" : {},
+    "to" : {
+      "comment" : "Read by VoiceOver between the original size and the exported size."
+    },
+    "{name}-{width}w" : {
+      "shouldTranslate" : false
+    },
+    "“%@” exports %@, which this Mac can’t write. Its other settings were applied; choose another format." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” exports %2$@, which this Mac can’t write. Its other settings were applied; choose another format."
+          }
+        }
+      }
+    },
+    "“%@” isn’t a width between 1 and %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” isn’t a width between 1 and %2$@."
+          }
+        }
+      }
+    },
+    "•" : {
+      "shouldTranslate" : false
+    },
+    "…" : {
+      "shouldTranslate" : false
+    },
+    "⌘Y or Space" : {}
+  },
+  "version" : "1.0"
+}

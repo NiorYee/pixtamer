@@ -162,6 +162,7 @@ Bug reports, ideas and pull requests are welcome.
 - The [current limitations](#current-limitations) are a good place to start, especially testing on macOS 14 and 15 and with VoiceOver.
 - Processing logic lives in `PixtamerKit`. Add a test for any change there and run `swift test --package-path Packages/PixtamerKit` before opening a PR.
 - For a bigger change, open an issue first so we can agree on the approach.
+- To translate, open `Pixtamer.xcodeproj` and fill in your language in both string catalogs: [`App/Resources/Localizable.xcstrings`](App/Resources/Localizable.xcstrings) and [`PixtamerKit`'s `Localizable.xcstrings`](Packages/PixtamerKit/Sources/PixtamerKit/Resources/Localizable.xcstrings). Keep placeholders such as `%@` and `%lld`.
 
 ## Reporting a bug
 
