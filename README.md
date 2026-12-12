@@ -185,8 +185,23 @@ libwebp 1.6.0 (BSD-3-Clause, with the WebM project patent grant), vendored unmod
 
 ## More from the maker
 
-[App Vanish](https://github.com/heysidhant/appvanish) is a free, open-source Mac uninstaller: drop an app on the bin and remove the files it left behind.
+### MightyBench: when you need more than images
 
+Pixtamer does one job: batches of images. [**MightyBench**](https://mightybench.com/?ref=pixtamer) puts 100+ private tools in one native Mac app, for video, audio, images, PDFs, on-device AI and your Mac.
 
-Need video, audio, PDF and on-device AI tools as well as images? [MightyBench](https://mightybench.com/?ref=pixtamer)
-puts 49 private tools in one native Mac app.
+For developers it includes a JSON formatter, regex tester, JWT decoder, hash generator and diff checker. One-time purchase; needs macOS 26 or later.
+
+**[Get MightyBench →](https://mightybench.com/?ref=pixtamer)**
+
+### Other apps and tools
+
+| Project | What it does | Price |
+| --- | --- | --- |
+| [App Vanish](https://github.com/heysidhant/appvanish) | Delete a Mac app and the files it left behind | Free, open source |
+| [QueryMoat](https://querymoat.com/?ref=pixtamer) | Safe database access for AI coding agents in VS Code, Cursor and Windsurf | Free, paid Pro upgrade |
+| [FindGlance](https://findglance.com/?ref=pixtamer) | Find files on your Mac by describing them in plain English | 7-day trial, one-time licence |
+| [AgentKnocks](https://agentknocks.com/?ref=pixtamer) | Menu bar alerts when a Claude Code or Codex session needs you | Launching soon |
+| [NotchFirst](https://notchfirst.pages.dev/?ref=pixtamer) | A daily planner in your Mac's notch | Free |
+| [BoilerPrompt](https://boilerprompt.dev/?ref=pixtamer) | Copy-paste prompts for AI coding tools | Free |
+
+[See all apps →](https://sidhantsinha.com/apps?ref=pixtamer)
